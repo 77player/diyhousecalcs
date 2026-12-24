@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Much Paint for a 12x12 Room (8ft Ceiling)? 2026 Chart | DIYHouseCalcs</title>
+  <meta name="description" content="A 12x12 ft classic american bedroom with 8 ft ceilings has ~349 sq ft of paintable wall area and requires 2 gallons of paint for 2 coats." />
+  <link rel="canonical" href="https://diyhousecalcs.com/paint/12x12-8ft-room.html" />
+  <link rel="alternate" type="application/rss+xml" title="DIYHouseCalcs RSS" href="https://diyhousecalcs.com/rss.xml" />
+  <meta property="og:title" content="How Much Paint for a 12x12 Room (8ft Ceiling)? 2026 Chart" />
+  <meta property="og:description" content="A 12x12 ft classic american bedroom with 8 ft ceilings has ~349 sq ft of paintable wall area and requires 2 gallons of paint for 2 coats." />
+  <meta property="og:url" content="https://diyhousecalcs.com/paint/12x12-8ft-room.html" />
+  
+  <!-- AdSense activates once ADSENSE_CLIENT is set -->
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-card { border: 1px solid #999 !important; box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen flex flex-col">
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2 font-black text-lg tracking-tight text-stone-900">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-orange-600 text-white text-sm">DH</span>
+        <span>DIYHouse<span class="text-orange-600">Calcs</span></span>
+      </a>
+      <nav class="flex flex-wrap items-center gap-4 text-sm font-semibold text-stone-700">
+        <a href="/tools/concrete-calculator.html" class="hover:text-orange-600">Concrete</a>
+        <a href="/tools/paint-calculator.html" class="hover:text-orange-600">Paint</a>
+        <a href="/tools/gravel-calculator.html" class="hover:text-orange-600">Gravel</a>
+        <a href="/tools/fence-calculator.html" class="hover:text-orange-600">Fence</a>
+        <a href="/tools/generator-wattage.html" class="hover:text-orange-600">Generator</a>
+        <a href="/guides.html" class="hover:text-orange-600">Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+    <h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">How Much Paint for a 12x12 Room (8ft Ceiling)? 2026 Chart</h1><p class="text-stone-600 mb-6">A 12x12 ft classic american bedroom with 8 ft ceilings has ~349 sq ft of paintable wall area and requires 2 gallons of paint for 2 coats.</p>
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm print-card">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5 no-print">
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Length (ft)</label><input id="pLen" type="number" value="12" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Width (ft)</label><input id="pWid" type="number" value="12" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Ceiling (ft)</label><input id="pHgt" type="number" value="8" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Coats</label><select id="pCoats" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold"><option value="1">1 Coat (Refresh)</option><option value="2" selected>2 Coats (Standard)</option><option value="3">3 Coats (Dark-to-Light)</option></select></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Paint $/Gal</label><input id="pPrice" type="number" value="42" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+      </div>
+      <div id="pMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+      <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
+        <div class="font-extrabold text-stone-900 text-sm mb-2">Printable Painting Supply Checklist</div>
+        <ul id="pShopList" class="text-sm text-stone-700 space-y-1.5 list-disc pl-5"></ul>
+        
+    <div class="flex flex-wrap gap-3 mt-4 no-print">
+      <button type="button" onclick="copyList('pShopList', this)" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm">Copy Shopping List</button>
+      <button type="button" onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm">Print Store Checklist</button>
+    </div>
+    <script>
+    function copyList(id, btn){
+      const el = document.getElementById(id);
+      if(!el) return;
+      navigator.clipboard.writeText(el.innerText.trim());
+      const orig = btn.textContent;
+      btn.textContent = "Copied ✓";
+      setTimeout(()=> btn.textContent = orig, 1800);
+    }
+    </script>
+      </div>
+    </section>
+    <script>
+    (function(){
+      function run(){
+        const L = Math.max(4, parseFloat(document.getElementById("pLen").value)||12);
+        const W = Math.max(4, parseFloat(document.getElementById("pWid").value)||12);
+        const H = Math.max(7, parseFloat(document.getElementById("pHgt").value)||8);
+        const C = parseInt(document.getElementById("pCoats").value)||2;
+        const P = Math.max(15, parseFloat(document.getElementById("pPrice").value)||42);
+        const grossWall = 2 * (L + W) * H;
+        const netWall = Math.max(60, grossWall - 35); // subtract 1 door + 1 window
+        const galWall = Math.ceil((netWall * C) / 350);
+        const galPrimer = Math.ceil(netWall / 300);
+        const galCeil = Math.ceil((L * W) / 350);
+        const totalEst = galWall * P + galPrimer * 26 + 38;
+        document.getElementById("pMetrics").innerHTML = [
+          ["Wall Paint Needed", galWall + " gal", C + " coats · ~350 sq ft/gal"],
+          ["Primer Needed", galPrimer + " gal", "1 coat stain-blocking (~$26/gal)"],
+          ["Ceiling Paint (Opt.)", galCeil + " gal", (L*W).toFixed(0) + " sq ft flat white"],
+          ["Est. Total Budget", "$" + totalEst.toFixed(0), "Paint + primer + rollers/tape"]
+        ].map(([k,v,n])=>`<div class="rounded-xl bg-stone-50 border border-stone-200 p-3.5"><div class="text-xs font-bold text-stone-500">${k}</div><div class="text-2xl font-black text-orange-600 my-0.5">${v}</div><div class="text-xs text-stone-600">${n}</div></div>`).join("");
+        document.getElementById("pShopList").innerHTML = [
+          `<b>${galWall} × 1-Gallon Interior Wall Paint</b> (Eggshell or Satin) — ~$${(galWall*P).toFixed(0)}`,
+          `<b>${galPrimer} × 1-Gallon Drywall Primer</b> (skip only if recoating similar color)`,
+          `<b>2 × 9" Roller Covers (3/8" nap)</b> + 1 × 2.5" Angled Sash Brush for cutting in`,
+          `<b>2 Rolls Painter's Tape (1.5")</b> + 9x12 ft Canvas Drop Cloth + Paint Tray Liners`
+        ].map(x=>`<li>${x}</li>`).join("");
+      }
+      ["pLen","pWid","pHgt","pCoats","pPrice"].forEach(id=>document.getElementById(id).addEventListener("input", run));
+      run();
+    })();
+    </script>
+  </main>
+
+  <footer class="bg-stone-900 text-stone-300 mt-16">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-black text-white text-base mb-2">DIYHouseCalcs</div>
+        <p class="text-stone-400">Free US homeowner material estimators, 2026 retail cost breakdowns, and printable hardware store shopping lists.</p>
+      </div>
+      <div>
+        <div class="font-bold text-white mb-2">Core Calculators</div>
+        <ul class="space-y-1.5 text-stone-400">
+          <li><a href="/tools/concrete-calculator.html" class="hover:text-orange-400">Concrete Slab &amp; Bag Calculator</a></li>
+          <li><a href="/tools/paint-calculator.html" class="hover:text-orange-400">Room Paint &amp; Primer Calculator</a></li>
+          <li><a href="/tools/gravel-calculator.html" class="hover:text-orange-400">Gravel &amp; Mulch Yardage Calculator</a></li>
+          <li><a href="/tools/fence-calculator.html" class="hover:text-orange-400">Wood Privacy Fence Calculator</a></li>
+          <li><a href="/tools/generator-wattage.html" class="hover:text-orange-400">Home Generator Wattage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold text-white mb-2">Site Info</div>
+        <ul class="space-y-1.5 text-stone-400">
+          <li><a href="/about.html" class="hover:text-orange-400">About</a></li>
+          <li><a href="/contact.html" class="hover:text-orange-400">Contact</a></li>
+          <li><a href="/privacy.html" class="hover:text-orange-400">Privacy Policy</a></li>
+          <li><a href="/terms.html" class="hover:text-orange-400">Terms of Use</a></li>
+          <li><a href="/disclaimer.html" class="hover:text-orange-400">Estimator Disclaimer</a></li>
+          <li><a href="/rss.xml" class="hover:text-orange-400">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-stone-800 py-4 text-center text-xs text-stone-500">
+      &copy; 2026 DIYHouseCalcs. All estimates are for DIY planning purposes; verify local building codes and store pricing before purchase.
+    </div>
+  </footer>
+</body>
+</html>
