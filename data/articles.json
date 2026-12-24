@@ -1,5 +1,48 @@
 [
   {
+    "id": "generator-size-house-essentials-math-2026",
+    "category": "Backup Power",
+    "date": "2026-12-24",
+    "title": "What Size Generator Runs House Essentials? Fridge, Sump & Well Pump Math",
+    "excerpt": "Calculate your exact wattage needs to run a refrigerator, sump pump, gas furnace, and well pump during an outage. Avoid overpaying for a massive standby unit or buying an underpowered inverter that trips under motor startup surges.",
+    "intro": "Standing in the generator aisle at Home Depot or Lowe's while a winter storm warning flashes on your phone is a terrible time to guess your electrical loads. Most homeowners make a costly mistake: they look only at the running watts of their appliances and completely ignore motor starting surge requirements. A standard refrigerator, a subterranean sump pump, a forced-air gas furnace blower, and a 1/2 HP subterranean well pump all demand massive initial electrical spikes—often three times their normal running wattage—the exact split-second their compressors and electric motors kick on. If your portable generator or home standby unit lacks the designated surge capacity (starting watts), your critical circuits will trip instantly, leaving your basement flooding and your pipes freezing. As your practical DIY editor here at DIYHouseCalcs.com, I am going to walk you through the exact electrical math, running versus surge wattages, and 2026 hardware store pricing so you can size your backup power system correctly the first time without wasting a single dollar.",
+    "shopping_checklist": [
+      "Portable Inverter Generator (7,500 Starting / 6,000 Running Watts) or 10kW Standby Unit",
+      "10-Circuit Manual Transfer Switch Kit with pre-wired conduit and 30-Amp inlet box ($450 - $700)",
+      "Heavy-Duty 10-Gauge L14-30 Generator Extension Cord (25-foot to 50-foot length, $90 - $160)",
+      "Clamping Digital Multimeter for measuring true running loads on individual breaker lines"
+    ],
+    "sections": [
+      {
+        "heading": "The Exact Appliance Math: Running vs. Starting Watts Breakdown",
+        "body": "To figure out what size generator you need, you must audit your four core home essentials. Let's break down the realistic running wattage and the critical motor starting surge watts for each device. First, a standard kitchen refrigerator pulls roughly 700 running watts, but requires a massive 2,200 starting watts to kick-start its compressor motor. Second, a typical 1/3 HP or 1/2 HP basement sump pump consumes about 800 running watts, but demands 2,100 surge watts to clear standing water. Third, your gas furnace (which uses electricity only for its electronic controls and blower fan motor) requires about 800 running watts and roughly 2,300 surge watts. Finally, a residential 1/2 HP well pump is the heaviest electrical load, drawing 1,000 running watts and a staggering 4,000 starting watts to build pressure against your pressure tank. If you add up the running watts alone, you get 3,300 watts. However, if all four appliances tried to start simultaneously, you would need over 10,600 watts of surge capacity. In reality, modern appliances cycle independently. By using a managed power strategy or installing a soft-start kit on your well pump and sump pump, you can safely power all four essentials simultaneously with a quality 7,500-starting-watt / 6,000-running-watt portable inverter generator. Never rely on cheap extension cords running through open windows; your setup must route safely through a properly installed manual transfer switch tied directly into your main electrical panel."
+      },
+      {
+        "heading": "2026 US Hardware Store Pricing & Standby vs. Portable Cost Comparison",
+        "body": "When shopping the 2026 market for backup power solutions, you face a distinct financial fork in the road: portable inverter generators versus permanently installed automatic standby generators. A reliable 7,500-watt to 9,000-watt dual-fuel portable inverter generator (capable of running on gasoline or liquid propane) currently retails between $900 and $1,600 at major US home improvement retailers. When you factor in the necessary accessories—including a 10-circuit manual transfer switch ($550), professional electrical permits, and a heavy-duty outdoor inlet box—your total DIY-assisted installation cost lands right around $2,000 to $2,800. On the flip side, a fully automatic 11kW to 14kW standby generator running on natural gas or propane commands a much steeper entry price. The unit itself ranges from $3,500 to $5,500, and turnkey professional installation (involving gas line plumbing, concrete pad pouring, and high-voltage electrical hookups) easily pushes total project costs to $7,500 - $11,000 in 2026. Pro tip: If your primary goal is simply keeping the fridge cold, the basement dry, the furnace blowing, and the well water running during a 3-to-5-day grid outage, a dual-fuel portable inverter paired with a transfer switch represents the absolute best return on investment. Reserve the high-dollar standby units for homeowners living in hurricane zones with multi-week grid failures or those managing heavy medical equipment."
+      },
+      {
+        "heading": "Common DIY Sizing Mistakes That Waste Money and Risk Equipment",
+        "body": "The single most common mistake homeowners make is buying a generator based solely on the total sum of all appliance nameplate running watts, completely ignoring inductive motor startup surges. This leads directly to overloaded alternators, constant engine stalling, and fried compressor windings. Another expensive error is ignoring fuel consumption math. A standard 7,500-watt generator running at 50% load will burn through roughly 0.75 to 1.0 gallons of gasoline per hour. If you run it continuously for three days, you will need nearly 70 gallons of fuel—meaning you will be making multiple risky trips to the gas station during a severe weather event. To mitigate this, always buy a dual-fuel model that can hook up directly to your home's natural gas line or a large 100-pound propane tank. Furthermore, never plug high-wattage resistance heating elements (like space heaters, electric water heaters, or electric ovens) into a mid-sized essential-load generator; resistance heaters will instantly max out your wattage ceiling and trip your generator's breakers. Finally, remember to test-run your generator under actual load every three months, add a quality fuel stabilizer to prevent ethanol gumming in the carburetor, and always run portable units at least 20 feet away from your home with the exhaust pointed safely away from windows and doors to prevent fatal carbon monoxide poisoning."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can a 5,000-watt generator run a refrigerator, sump pump, and gas furnace together?",
+        "a": "Yes, but you must manage your power carefully. A 5,000-watt running / 6,250-starting watt generator can handle these loads if they do not all experience motor surge simultaneously. However, adding a well pump to a 5,000W unit will likely overload it during startup."
+      },
+      {
+        "q": "Is it safe to plug appliances directly into a generator with heavy extension cords?",
+        "a": "While technically possible for short-term emergencies, running multiple extension cords through open doors is a tripping hazard, lets in cold or hot air, and risks overloading cheap cords. Installing a manual transfer switch is far safer, code-compliant, and protects your home's hardwired circuits."
+      },
+      {
+        "q": "Should I choose gasoline or propane for my emergency generator?",
+        "a": "Dual-fuel generators offer the best flexibility. Gasoline is readily available but degrades in storage within 30 days and fouls carburetors. Propane or natural gas burns cleanly, never goes bad in storage, and allows for effortless fuel connection if your home already utilizes gas utilities."
+      }
+    ],
+    "zh_summary": "本文专为美国家庭屋主提供计算房屋应急负载（冰箱、 sump泵、燃气炉和水井泵）的实用发电机选型指南。详细解析了运行功率与启动浪涌功率的数学公式、2026年美国建材市场的便携式与备用发电机价格对比，以及避免烧毁电器的专业防错建议。"
+  },
+  {
     "id": "bagged-concrete-vs-ready-mix-break-even-2026",
     "category": "Concrete & Patio",
     "date": "2026-12-24",

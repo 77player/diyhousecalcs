@@ -1,3 +1,3 @@
-### 新文章：Bagged Concrete vs Ready-Mix Truck: Exact 2026 Break-Even Math for DIYers
+### 新文章：What Size Generator Runs House Essentials? Fridge, Sump & Well Pump Math
 
-本文详述了2026年美国市场上袋装混凝土与罐车预拌混凝土的成本盈亏平衡点。通过计算10x10英尺等常见庭院项目的立方码与80磅包装袋数量，对比了材料费、短运费罚金及人工成本，帮助DIY业主做出最经济高效的选择。
+本文专为美国家庭屋主提供计算房屋应急负载（冰箱、 sump泵、燃气炉和水井泵）的实用发电机选型指南。详细解析了运行功率与启动浪涌功率的数学公式、2026年美国建材市场的便携式与备用发电机价格对比，以及避免烧毁电器的专业防错建议。
