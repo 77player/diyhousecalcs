@@ -98,6 +98,32 @@
       run();
     })();
     </script>
+    <section id="method" class="mt-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
+      <h2 class="text-2xl font-black text-stone-900 mb-3">The mistake that trips every generator: motor surge</h2>
+      <p class="text-stone-700 leading-relaxed mb-3">Most generator sizing failures come from one thing: motors draw far more power for a second or two while starting than while running. A refrigerator that cruises at about 150 watts can spike to roughly 800 watts when its compressor kicks on; a half-horsepower sump pump running at 800 watts can demand around 1,800 watts at startup. Size a generator on running watts alone and it will bog down or trip its breaker the first time two motors start together. The wattages in the checklist are typical nameplate-class figures for these appliances &mdash; your units' labels are the final word, and older or larger models can run higher.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">How the recommendation is calculated</h3>
+      <p class="text-stone-700 leading-relaxed mb-3">The calculator sums the running watts of everything you check, then adds only the <em>single largest</em> starting surge on top &mdash; the staggered-start assumption. In a real outage you can plug appliances in one at a time and let each motor settle before starting the next, so stacking every surge at once would oversize the generator and its fuel bill. The recommended running rating then adds 20% headroom over your running load (generators are happiest and most fuel-efficient not running flat-out, and headroom absorbs the appliance you forgot), and the recommended starting rating adds 15% over the peak, both rounded up to the nearest 500 watts because that is how generators are actually sold.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Worked example: the default essentials load</h3>
+      <ol class="list-decimal pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li>Running load with fridge/freezer (150W), furnace blower (600W), sump pump (800W) and router/lights/laptops (250W): <strong>1,800 watts</strong>.</li>
+        <li>Largest single surge is the sump pump's extra ~1,000W, so peak demand is about <strong>2,800 watts</strong>.</li>
+        <li>Recommended size: 1,800 &times; 1.20 = 2,160, rounded up to a <strong>2,500W running</strong> rating, with at least <strong>3,500W starting</strong> capacity.</li>
+        <li>A 2 kWh portable power station at about 85% usable efficiency would carry that 1,800W load for roughly <strong>1 hour</strong> &mdash; fine for lights and Wi-Fi, not a substitute for a fuel generator when a sump pump is cycling all night.</li>
+      </ol>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Safety and sizing traps</h3>
+      <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li><strong>Backfeeding a wall outlet.</strong> Never plug a generator into a household outlet to power the panel. It can energize utility lines and endanger line crews, and it is illegal in most jurisdictions. The safe routes are extension cords to individual appliances, or a proper inlet box with an interlock kit or transfer switch installed by an electrician.</li>
+        <li><strong>Carbon monoxide.</strong> Run any fuel generator outdoors, at least 20 feet from windows and doors, exhaust pointing away from the house &mdash; and keep a battery CO detector inside. This is the one non-negotiable on the shopping list.</li>
+        <li><strong>Everything starting at once.</strong> After an outage, thermostats all call for power simultaneously. Stagger restarts manually: fridge first, let it settle, then the pump, then the furnace.</li>
+        <li><strong>Altitude and heat derating.</strong> Air-cooled engines lose output at altitude and in extreme heat, so a generator that is exactly big enough on paper at sea level may fall short in the mountains. The 20% headroom helps; high-altitude users should size up another step.</li>
+      </ul>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Backup power questions</h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">What will a 5,000-watt generator run?</div><div class="text-sm text-stone-700">Typically a fridge and freezer, a sump or well pump, a gas furnace blower, lights and Wi-Fi, and one larger item at a time such as a microwave or a window AC &mdash; provided motor starts are staggered. It will not comfortably run central AC plus an electric water heater together; that is 9,000W-plus territory.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">Inverter generator or conventional?</div><div class="text-sm text-stone-700">Inverter models produce cleaner power for sensitive electronics, run quieter, and sip fuel at partial load, but cost more per watt. Conventional open-frame units are cheaper per watt and fine for pumps and tools. If a CPAP, home office gear or a modern furnace control board is on your list, inverter power is the safer match.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How long will a 2 kWh power station run my fridge?</div><div class="text-sm text-stone-700">A fridge averaging about 150W while running (it cycles on and off, so real average draw is often lower) gives roughly 1,700 usable watt-hours &divide; 150W &asymp; 11 hours of compressor run time, which in practice can stretch across a day of cycling. Add a furnace blower or sump pump and that runtime collapses to a few hours.</div></div>
+      </div>
+    </section>
   </main>
 
   <footer class="bg-stone-900 text-stone-300 mt-16">

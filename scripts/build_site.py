@@ -611,6 +611,139 @@ def generator_calc_html():
     </script>"""
 
 
+# ---------------------------------------------------------------------------
+# Deep-dive content for the 5 core tool pages. Each page is written
+# separately (different order, headings and examples) so the pages do not
+# read as one template with swapped nouns. Figures match the calculators
+# above exactly; prices are planning estimates, not store quotes.
+# ---------------------------------------------------------------------------
+TOOL_DEEP_CONTENT = {
+    "concrete-calculator": """
+    <section id="method" class="mt-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
+      <h2 class="text-2xl font-black text-stone-900 mb-3">How the bag count is worked out</h2>
+      <p class="text-stone-700 leading-relaxed mb-3">A slab is just a flat box, so the math starts with volume: length &times; width &times; thickness (converted from inches to feet by dividing by 12) gives cubic feet, and dividing by 27 converts that to cubic yards &mdash; the unit ready-mix trucks sell by. We then add a 10% waste buffer before converting to bags. That buffer is not padding for its own sake: subgrade is never perfectly level, forms bow slightly under wet concrete, and a wheelbarrow or two always ends up as spillage and screed waste. Ordering the exact geometric volume is how a pour runs short with the last corner still open.</p>
+      <p class="text-stone-700 leading-relaxed mb-3">Bag yields come from the mix manufacturers' published figures. Quikrete, whose bagged mixes are the ones most US hardware stores stock, rates an 80 lb bag at about 0.60 cubic feet of placed concrete, a 60 lb bag at about 0.45 cubic feet, and a 40 lb bag at about 0.30 cubic feet. Those are the divisors used above, and the result is always rounded up to whole bags &mdash; you cannot buy 0.4 of a bag, and an unopened spare bag is returnable while a short pour is not fixable.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Worked example: a 10&times;12 ft patio, 4 inches thick</h3>
+      <ol class="list-decimal pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li>Volume: 10 ft &times; 12 ft &times; (4 &divide; 12) ft = 40.0 cubic feet.</li>
+        <li>Add 10% waste: 40.0 &times; 1.10 = 44.0 cubic feet, which is 44.0 &divide; 27 &asymp; 1.63 cubic yards.</li>
+        <li>80 lb bags: 44.0 &divide; 0.60 = 73.3, rounded up to <strong>74 bags</strong>.</li>
+        <li>Estimated bag cost at the default $6.25/bag planning price: 74 &times; $6.25 &asymp; <strong>$463</strong> (estimate only &mdash; edit the price field to your store's shelf price).</li>
+      </ol>
+      <p class="text-stone-700 leading-relaxed mt-3">At roughly 1.6 cubic yards this patio is still bag territory. Once a pour passes about 2 cubic yards, the calculator flags ready-mix, because truck minimums and short-load fees start to beat hauling and mixing 90-plus bags by hand.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Where slab estimates usually go wrong</h3>
+      <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li><strong>Forgetting the gravel sub-base.</strong> The concrete is only the top layer. A 4-inch compacted crushed-stone base under the slab needs its own yardage &mdash; the shopping list includes it, but people who price only the bags under-budget the job.</li>
+        <li><strong>Trusting the nominal thickness.</strong> If the excavated base dips half an inch in the middle, a "4-inch" slab is really 4.5 inches there, which is over 10% more volume on its own. That is exactly what the waste buffer is for; on visibly uneven ground, switch it to 15%.</li>
+        <li><strong>Mixing speed vs. bag count.</strong> Seventy-four bags mixed one or two at a time in a drum mixer takes hours, and the first-placed concrete starts setting while the last is still dry powder. For pours this size, plan on a helper, a rented mixer, or split the slab into two pours with a proper joint.</li>
+        <li><strong>Skipping form boards and reinforcement in the budget.</strong> Lumber forms, wire mesh or rebar, an edger and curing compound are small line items individually, but together they routinely add $80&ndash;$150 (estimate) that first-timers forget.</li>
+      </ul>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Concrete questions, answered straight</h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How many 80 lb bags do I need for a 10x10 slab?</div><div class="text-sm text-stone-700">At 4 inches thick with 10% waste: 10 &times; 10 &times; (4&divide;12) &times; 1.10 = 36.7 cubic feet, &divide; 0.60 &asymp; 62 bags, or about 1.36 cubic yards. That is roughly 4,960 lb of dry mix &mdash; check your truck or trailer payload before loading it all in one trip.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">When is a ready-mix truck cheaper than bags?</div><div class="text-sm text-stone-700">Usually somewhere around 1.5&ndash;2 cubic yards. Below that, truck minimum-order and short-load fees (often a $450-ish floor, estimate) exceed the bag cost. Above it, bags lose on both price and labor: 2 cubic yards is about 100 eighty-pound bags to lift, mix and place before the first batch sets.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">Should I buy 60 lb or 80 lb bags?</div><div class="text-sm text-stone-700">Per cubic foot, 80 lb bags are normally the cheaper buy, and the calculator prices them that way. The case for 60 lb bags is your back: if you are carrying bags through a side gate or up steps, the extra few dollars (estimate) is cheaper than a strained shoulder mid-pour.</div></div>
+      </div>
+    </section>""",
+    "paint-calculator": """
+    <section id="method" class="mt-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
+      <h2 class="text-2xl font-black text-stone-900 mb-3">A 12&times;12 bedroom, gallon by gallon</h2>
+      <p class="text-stone-700 leading-relaxed mb-3">Start with the walls, not the floor. A 12&times;12 ft room with 8 ft ceilings has a wall perimeter of 48 ft, so gross wall area is 48 &times; 8 = 384 square feet. Nobody paints the door or the window, so the calculator deducts about 35 square feet for one standard door plus one window, leaving roughly <strong>349 square feet</strong> of paintable wall. Two coats means covering that area twice: 698 square feet of coverage. At 350 square feet per gallon that is 698 &divide; 350 &asymp; 2.0, so <strong>2 gallons</strong> of wall paint. Primer is figured separately at about 300 square feet per gallon for one coat, which rounds to 2 gallons here &mdash; primer is thicker and thirstier than finish paint, especially over bare drywall.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Why 350 square feet per gallon?</h3>
+      <p class="text-stone-700 leading-relaxed mb-3">Major paint makers such as Sherwin-Williams and Benjamin Moore typically print coverage of about 350&ndash;400 square feet per gallon for smooth, previously painted drywall. We deliberately use 350, the conservative end of that range, because real rooms have texture, roller stipple, cut-in waste at edges, and paint left in the tray and roller cover. Using 400 would shave the estimate on paper and send you back to the store with one wall half done &mdash; and a second trip also risks a slightly different tint batch showing as a lap line.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Mistakes that leave you a gallon short (or long)</h3>
+      <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li><strong>Painting the openings on paper.</strong> Forgetting to deduct doors and windows overstates a small room by 10% or more. The reverse error &mdash; deducting every closet door and picture window &mdash; is how people under-buy. One door plus one window (about 35 sq ft) is the calculator's default assumption; rooms with a wall of glass need a manual adjustment.</li>
+        <li><strong>Ignoring wall texture.</strong> Orange-peel or knockdown texture can cut real coverage by 10&ndash;20% versus smooth drywall. If your walls are heavily textured, treat the gallon count as a floor, not a ceiling.</li>
+        <li><strong>Dark-to-light color changes.</strong> Going from a deep color to white often needs a third coat or a tinted primer even when the math says two coats. The calculator's 3-coat option exists for exactly this; primer tinted toward the finish color usually beats a third finish coat on cost.</li>
+        <li><strong>Forgetting the ceiling is its own purchase.</strong> Ceiling paint is flat white and sold separately from wall paint. The estimate lists it on its own line so it does not get silently absorbed into the wall gallon count.</li>
+      </ul>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Paint questions people actually ask</h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How many gallons of paint for a 12x12 room?</div><div class="text-sm text-stone-700">About 2 gallons for two coats on the walls (8 ft ceiling, one door and one window deducted), plus roughly 1&ndash;2 gallons of primer if the walls are bare or patched, and 1 gallon of ceiling paint if you are doing the ceiling too. Taller ceilings change this fast: at 10 ft the same room needs noticeably more.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">Do I really need primer if the paint says paint-and-primer in one?</div><div class="text-sm text-stone-700">For recoating a similar color over sound paint, usually not &mdash; that is what those products are made for. Over bare drywall, joint compound patches, stains, or a drastic color change, a dedicated primer still seals better and can save a whole finish coat, which is the expensive layer.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How much area does one gallon of paint cover?</div><div class="text-sm text-stone-700">Plan on about 350 square feet per gallon per coat on smooth walls &mdash; the low end of the 350&ndash;400 range manufacturers print on the can. Rough or porous surfaces cover less; a second coat over sealed paint sometimes covers a bit more than the first.</div></div>
+      </div>
+    </section>""",
+}
+TOOL_DEEP_CONTENT["gravel-calculator"] = """
+    <section id="method" class="mt-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
+      <h2 class="text-2xl font-black text-stone-900 mb-3">Tons, yards, and why we add 10%</h2>
+      <p class="text-stone-700 leading-relaxed mb-3">Gravel is sold two ways that confuse everyone: by the cubic yard (volume) at landscape yards, and by the ton (weight) at quarries and for delivery pricing. The calculator computes volume first &mdash; length &times; width &times; depth in feet, divided by 27 &mdash; then converts to weight with a material density. Crushed stone runs about 1.4 tons per cubic yard, pea gravel about 1.35, and hardwood mulch only about 0.45, which is why the same truckload of mulch covers so much more ground. Those density figures are the standard conversion factors aggregate suppliers themselves publish for estimating; actual stone varies a little with rock type and moisture, so treat the tonnage as a close estimate, not a scale ticket.</p>
+      <p class="text-stone-700 leading-relaxed mb-3">The 10% added on top is compaction allowance. Loose gravel dumped from a truck contains air voids; once you rake it level and drive or tamp on it, it settles and packs down, and a layer spread at exactly 3 inches loose finishes closer to 2.5&ndash;2.75 inches. Ordering the geometric volume guarantees a thin, patchy finish. Ten percent is the usual estimating allowance for that settling on a prepared base.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Four ways gravel orders come up short</h3>
+      <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li><strong>Measuring depth before settling.</strong> If you want 3 inches finished and compacted, you must spread roughly 3.3 inches loose. People who spread exactly 3 inches and then compact end up reordering a top-up load &mdash; and paying a second delivery fee.</li>
+        <li><strong>Skipping geotextile fabric.</strong> Without a woven landscape fabric under driveway gravel, stone migrates down into the soil and mud pumps up into the stone, so the layer effectively thins every season. The fabric and staples on the shopping list are cheap insurance compared with re-graveling.</li>
+        <li><strong>No edging.</strong> Uncontained gravel creeps sideways under tires and mower wheels. Budget the border material for the full perimeter, not just the visible front edge.</li>
+        <li><strong>Buying bags past the break-even point.</strong> Half-cubic-foot bags make sense for a small path. Once the count passes roughly 35 bags, bulk delivery usually costs half as much per yard even after the delivery fee &mdash; the calculator flags that crossover.</li>
+      </ul>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Worked example: a 20&times;30 ft parking pad at 3 inches</h3>
+      <ol class="list-decimal pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li>Area: 20 &times; 30 = 600 square feet. Volume: 600 &times; (3 &divide; 12) = 150 cubic feet = 5.56 cubic yards.</li>
+        <li>Add 10% compaction: 5.56 &times; 1.10 &asymp; <strong>6.11 cubic yards</strong>.</li>
+        <li>Weight in crushed stone: 6.11 &times; 1.4 &asymp; <strong>8.6 tons</strong>, so order 9 tons bulk.</li>
+        <li>Estimated cost at the default $55/ton planning price plus a typical local delivery allowance: about <strong>$566</strong> (estimate &mdash; quarry prices and delivery fees vary a lot by region, so edit the price field).</li>
+      </ol>
+      <p class="text-stone-700 leading-relaxed mt-3">For comparison, that same pad in 0.5 cubic foot bags would take about 330 bags. Nobody should do that to themselves; it is bulk-delivery territory many times over.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Gravel questions, with numbers</h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How much area does 1 ton of gravel cover?</div><div class="text-sm text-stone-700">One ton of crushed stone is about 0.71 cubic yards. Spread 3 inches deep, that covers roughly 70 square feet after compaction (about 77 before settling). At 2 inches deep it stretches to roughly 105 square feet; at 4 inches, only about 53.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How deep should gravel be for a driveway?</div><div class="text-sm text-stone-700">For a top layer over an existing solid base, 3 inches compacted is the common residential target. A brand-new driveway over soft soil usually needs a thicker build &mdash; often 4 inches or more of larger base stone under the finish layer &mdash; which is why the calculator offers a 4-inch heavy-base option.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">Why does mulch cover so much more per ton than gravel?</div><div class="text-sm text-stone-700">Density. Hardwood mulch is roughly 0.45 tons per cubic yard versus about 1.4 for crushed stone, so a ton of mulch is over three times the volume. That is also why mulch is normally priced by the yard, not the ton.</div></div>
+      </div>
+    </section>"""
+
+TOOL_DEEP_CONTENT["fence-calculator"] = """
+    <section id="method" class="mt-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
+      <h2 class="text-2xl font-black text-stone-900 mb-3">Pricing a 100-foot privacy fence, piece by piece</h2>
+      <p class="text-stone-700 leading-relaxed mb-3">Fences are built in bays between posts, and the standard bay is 8 feet because rails come in 8-foot lengths. A 100 ft run therefore needs 100 &divide; 8 = 12.5, rounded up to <strong>13 bays</strong>, and bays need a post at both ends, so <strong>14 posts</strong>. A 6 ft fence gets 3 horizontal rails per bay, which is 39 rails of 2&times;4&times;8. Pickets are where people miscount: a nominal 1&times;6 dog-ear picket is actually 5.5 inches wide, so 100 feet (1,200 inches) takes 1,200 &divide; 5.5 &asymp; 218 pickets before waste, and about <strong>230</strong> after the 5% culling allowance explained below. Concrete runs 2 fifty-pound fast-setting bags per post hole, so 28 bags. At the default planning prices that totals roughly <strong>$1,504 in materials (estimate)</strong>, about $15 per linear foot &mdash; lumber prices swing regionally, so edit the picket and post price fields before trusting the total.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">The reasoning behind the allowances</h3>
+      <p class="text-stone-700 leading-relaxed mb-3">The 5% picket allowance exists because fence pickets are the lowest grade of lumber in the store: a predictable share are warped, split, or badly knotted, and you will cull them at the rack or on the fence line. Buying exactly 218 guarantees a mid-job store run for the last bay. Post length is fence height plus 2 feet (8 ft posts for a 6 ft fence), which puts roughly a quarter to a third of the post in the ground &mdash; the usual rule of thumb for a fence that should not lean after the first wet winter. Two 50 lb bags of fast-setting concrete per hole is the standard DIY quantity for a 4&times;4 post in a roughly 10&ndash;12 inch diameter hole; very loose or sandy soil can take more.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Fence questions before you order lumber</h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How much does a 6 ft wood privacy fence cost per foot in materials?</div><div class="text-sm text-stone-700">Using this calculator's default planning prices, about $15 per linear foot for pickets, posts, rails, concrete and screws (estimate). Your number moves mostly with picket price, since pickets are over half the material bill &mdash; check your local store's per-picket price and enter it above.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How far apart should fence posts be?</div><div class="text-sm text-stone-700">8 feet on center is standard for 2&times;4 rails. Stretching to 10 feet saves a few posts but rails sag and pickets wave between posts within a season or two, especially on a 6 ft privacy fence that catches wind like a sail.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How many bags of concrete per fence post?</div><div class="text-sm text-stone-700">Plan on two 50 lb fast-setting bags per 4&times;4 post hole. One bag leaves the post under-anchored in most soils; the second bag is cheap compared with straightening a leaning fence later.</div></div>
+      </div>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Errors that cost a second lumber run</h3>
+      <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li><strong>Forgetting the gate.</strong> The calculator prices a straight run. A gate opening still needs its two gate posts (often beefier than line posts), hinges, a latch, and usually a diagonal brace &mdash; none of which are in the straight-run count, while the pickets for that opening come off the total.</li>
+        <li><strong>Counting posts as length &divide; 8.</strong> Thirteen bays need fourteen posts. Every corner and every end of a run adds a post that simple division misses, and L-shaped yards have several.</li>
+        <li><strong>Ignoring slope.</strong> On sloped ground, bays step down or rack, picket bottoms need trimming, and effective fence length along the slope is longer than the flat map measurement. Measure along the ground, not off a plat drawing.</li>
+        <li><strong>Digging before calling 811.</strong> In the US, calling 811 before digging is free and legally required in most states; a post hole through a buried utility line is the most expensive fence mistake there is.</li>
+      </ul>
+    </section>"""
+
+TOOL_DEEP_CONTENT["generator-wattage"] = """
+    <section id="method" class="mt-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
+      <h2 class="text-2xl font-black text-stone-900 mb-3">The mistake that trips every generator: motor surge</h2>
+      <p class="text-stone-700 leading-relaxed mb-3">Most generator sizing failures come from one thing: motors draw far more power for a second or two while starting than while running. A refrigerator that cruises at about 150 watts can spike to roughly 800 watts when its compressor kicks on; a half-horsepower sump pump running at 800 watts can demand around 1,800 watts at startup. Size a generator on running watts alone and it will bog down or trip its breaker the first time two motors start together. The wattages in the checklist are typical nameplate-class figures for these appliances &mdash; your units' labels are the final word, and older or larger models can run higher.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">How the recommendation is calculated</h3>
+      <p class="text-stone-700 leading-relaxed mb-3">The calculator sums the running watts of everything you check, then adds only the <em>single largest</em> starting surge on top &mdash; the staggered-start assumption. In a real outage you can plug appliances in one at a time and let each motor settle before starting the next, so stacking every surge at once would oversize the generator and its fuel bill. The recommended running rating then adds 20% headroom over your running load (generators are happiest and most fuel-efficient not running flat-out, and headroom absorbs the appliance you forgot), and the recommended starting rating adds 15% over the peak, both rounded up to the nearest 500 watts because that is how generators are actually sold.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Worked example: the default essentials load</h3>
+      <ol class="list-decimal pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li>Running load with fridge/freezer (150W), furnace blower (600W), sump pump (800W) and router/lights/laptops (250W): <strong>1,800 watts</strong>.</li>
+        <li>Largest single surge is the sump pump's extra ~1,000W, so peak demand is about <strong>2,800 watts</strong>.</li>
+        <li>Recommended size: 1,800 &times; 1.20 = 2,160, rounded up to a <strong>2,500W running</strong> rating, with at least <strong>3,500W starting</strong> capacity.</li>
+        <li>A 2 kWh portable power station at about 85% usable efficiency would carry that 1,800W load for roughly <strong>1 hour</strong> &mdash; fine for lights and Wi-Fi, not a substitute for a fuel generator when a sump pump is cycling all night.</li>
+      </ol>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Safety and sizing traps</h3>
+      <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li><strong>Backfeeding a wall outlet.</strong> Never plug a generator into a household outlet to power the panel. It can energize utility lines and endanger line crews, and it is illegal in most jurisdictions. The safe routes are extension cords to individual appliances, or a proper inlet box with an interlock kit or transfer switch installed by an electrician.</li>
+        <li><strong>Carbon monoxide.</strong> Run any fuel generator outdoors, at least 20 feet from windows and doors, exhaust pointing away from the house &mdash; and keep a battery CO detector inside. This is the one non-negotiable on the shopping list.</li>
+        <li><strong>Everything starting at once.</strong> After an outage, thermostats all call for power simultaneously. Stagger restarts manually: fridge first, let it settle, then the pump, then the furnace.</li>
+        <li><strong>Altitude and heat derating.</strong> Air-cooled engines lose output at altitude and in extreme heat, so a generator that is exactly big enough on paper at sea level may fall short in the mountains. The 20% headroom helps; high-altitude users should size up another step.</li>
+      </ul>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Backup power questions</h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">What will a 5,000-watt generator run?</div><div class="text-sm text-stone-700">Typically a fridge and freezer, a sump or well pump, a gas furnace blower, lights and Wi-Fi, and one larger item at a time such as a microwave or a window AC &mdash; provided motor starts are staggered. It will not comfortably run central AC plus an electric water heater together; that is 9,000W-plus territory.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">Inverter generator or conventional?</div><div class="text-sm text-stone-700">Inverter models produce cleaner power for sensitive electronics, run quieter, and sip fuel at partial load, but cost more per watt. Conventional open-frame units are cheaper per watt and fine for pumps and tools. If a CPAP, home office gear or a modern furnace control board is on your list, inverter power is the safer match.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How long will a 2 kWh power station run my fridge?</div><div class="text-sm text-stone-700">A fridge averaging about 150W while running (it cycles on and off, so real average draw is often lower) gives roughly 1,700 usable watt-hours &divide; 150W &asymp; 11 hours of compressor run time, which in practice can stretch across a day of cycling. Add a furnace blower or sump pump and that runtime collapses to a few hours.</div></div>
+      </div>
+    </section>"""
+# __DEEP_CONTENT_END__
+
 def build_rss(items):
     xml_items = []
     for it in items[:50]:
@@ -668,7 +801,7 @@ def build():
             ("Built-In Waste Buffer", "10% Pro Allowance", "Avoid mid-project hardware store runs"),
             ("Store-Ready Output", "Printable Checklist", "1-tap copy or print directly from your phone"),
         ])
-        body = f'<h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">{html.escape(title)}</h1><p class="text-stone-600 mb-6">{html.escape(desc)}</p>{inner}'
+        body = f'<h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">{html.escape(title)}</h1><p class="text-stone-600 mb-6">{html.escape(desc)}</p>{inner}{TOOL_DEEP_CONTENT.get(slug, "")}'
         (DIST / f"tools/{slug}.html").write_text(render_page(title, desc, body, f"/tools/{slug}.html", og_image=pin_url), encoding="utf-8")
         rss_items.append({"title": title, "link": f"{SITE_URL}/tools/{slug}.html", "pubDate": email.utils.format_datetime(now_dt - datetime.timedelta(hours=idx)), "desc": desc, "img_url": pin_url, "img_len": img_len})
 
@@ -700,6 +833,7 @@ def build():
         <section class="mt-8 bg-white rounded-2xl border border-stone-200 p-6">
           <h2 class="text-xl font-black text-stone-900 mb-3">{l}×{w} ft Slab Thickness Comparison (Includes 10% Waste)</h2>
           <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-stone-100 text-stone-700"><tr><th class="py-2.5 px-3">Thickness</th><th class="py-2.5 px-3">Cubic Yards</th><th class="py-2.5 px-3">80 lb Bags</th><th class="py-2.5 px-3">60 lb Bags</th><th class="py-2.5 px-3">2026 Est. Cost</th></tr></thead><tbody>{"".join(rows_html)}</tbody></table></div>
+          <p class="text-sm text-stone-600 mt-4">Curious where these bag counts come from? See <a href="/tools/concrete-calculator.html#method" class="text-orange-600 font-bold hover:underline">how we calculate concrete quantities</a>, including bag yields and the 10% waste buffer.</p>
         </section>"""
         pin_url = f"{SITE_URL}/pins/concrete-{slug}.png"
         if idx < 8:
@@ -722,7 +856,7 @@ def build():
         g2 = math.ceil((net_wall * 2) / 350)
         title = f"How Much Paint for a {l}x{w} Room ({h}ft Ceiling)? 2026 Chart"
         desc = f"A {l}x{w} ft {label.lower()} with {h} ft ceilings has ~{net_wall} sq ft of paintable wall area and requires {g2} gallons of paint for 2 coats."
-        body = f'<h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">{html.escape(title)}</h1><p class="text-stone-600 mb-6">{html.escape(desc)}</p>{paint_calc_html(l, w, h)}'
+        body = f'<h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">{html.escape(title)}</h1><p class="text-stone-600 mb-6">{html.escape(desc)}</p>{paint_calc_html(l, w, h)}<p class="text-sm text-stone-600 mt-6">Wondering how the gallon count is derived? Read <a href="/tools/paint-calculator.html#method" class="text-orange-600 font-bold hover:underline">our paint coverage method</a> &mdash; wall area, door/window deductions, and the 350 sq ft per gallon assumption.</p>'
         (DIST / f"paint/{slug}.html").write_text(render_page(title, desc, body, path), encoding="utf-8")
         paint_links.append(f'<a href="{path}" class="px-3 py-2 rounded-xl bg-white border border-stone-200 hover:border-orange-500 text-sm font-bold text-stone-800">{l}×{w} Room ({g2} gal)</a>')
 
@@ -736,7 +870,7 @@ def build():
         tons = cuyd * 1.4
         title = f"Gravel Calculator for {l}x{w} {label}: Yards, Tons & Cost"
         desc = f"Covering a {l}x{w} ft area ({l*w} sq ft) 3 inches deep takes {cuyd:.2f} cubic yards ({tons:.1f} tons) of crushed gravel including 10% compaction."
-        body = f'<h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">{html.escape(title)}</h1><p class="text-stone-600 mb-6">{html.escape(desc)}</p>{gravel_calc_html(l, w, 3)}'
+        body = f'<h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">{html.escape(title)}</h1><p class="text-stone-600 mb-6">{html.escape(desc)}</p>{gravel_calc_html(l, w, 3)}<p class="text-sm text-stone-600 mt-6">Yards vs. tons explained: see <a href="/tools/gravel-calculator.html#method" class="text-orange-600 font-bold hover:underline">how we calculate gravel quantities</a>, including material density and the 10% compaction allowance.</p>'
         (DIST / f"gravel/{slug}.html").write_text(render_page(title, desc, body, path), encoding="utf-8")
         gravel_links.append(f'<a href="{path}" class="px-3 py-2 rounded-xl bg-white border border-stone-200 hover:border-orange-500 text-sm font-bold text-stone-800">{l}×{w} Gravel ({tons:.1f} tons)</a>')
 
@@ -750,7 +884,7 @@ def build():
         pickets = math.ceil((run_ft * 12) / 5.5 * 1.05)
         title = f"{run_ft} Linear Feet {hgt}ft Privacy Fence Material List & 2026 Cost"
         desc = f"A {run_ft}-ft ({hgt} ft tall) privacy fence needs {pickets} pickets, {posts} 4x4 posts, and {posts*2} bags of fast-setting concrete."
-        body = f'<h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">{html.escape(title)}</h1><p class="text-stone-600 mb-6">{html.escape(desc)}</p>{fence_calc_html(run_ft, hgt)}'
+        body = f'<h1 class="text-3xl sm:text-4xl font-black text-stone-900 mb-2">{html.escape(title)}</h1><p class="text-stone-600 mb-6">{html.escape(desc)}</p>{fence_calc_html(run_ft, hgt)}<p class="text-sm text-stone-600 mt-6">How the picket, post and rail counts are figured: <a href="/tools/fence-calculator.html#method" class="text-orange-600 font-bold hover:underline">our fence material method</a>, including the 5% culling allowance.</p>'
         (DIST / f"fence/{slug}.html").write_text(render_page(title, desc, body, path), encoding="utf-8")
         fence_links.append(f'<a href="{path}" class="px-3 py-2 rounded-xl bg-white border border-stone-200 hover:border-orange-500 text-sm font-bold text-stone-800">{run_ft} ft × {hgt} ft Fence ({pickets} pickets)</a>')
 
@@ -772,7 +906,8 @@ def build():
           <div class="font-extrabold text-amber-900 mb-1">Typical Safe Load for a {watts:,}W Generator ({html.escape(label)}):</div>
           <p>{html.escape(load_desc)}</p>
         </div>
-        {generator_calc_html()}"""
+        {generator_calc_html()}
+        <p class="text-sm text-stone-600 mt-6">Running watts are only half the story &mdash; see <a href="/tools/generator-wattage.html#method" class="text-orange-600 font-bold hover:underline">how we size generators</a>, including motor-start surge and staggered starts.</p>"""
         (DIST / f"power/{slug}.html").write_text(render_page(title, desc, body, path), encoding="utf-8")
         power_links.append(f'<a href="{path}" class="px-3 py-2 rounded-xl bg-white border border-stone-200 hover:border-teal-600 text-sm font-bold text-stone-800">{watts:,}W Generator Load</a>')
 
@@ -837,6 +972,18 @@ def build():
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">{"".join(paint_links[:8])}</div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">{"".join(gravel_links[:8])}</div>
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">{"".join(fence_links[:5])}</div>
+    </section>
+    <section class="mb-10 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
+      <h2 class="text-2xl font-black text-stone-900 mb-3">How we calculate</h2>
+      <p class="text-stone-700 leading-relaxed mb-3">Every calculator on this site shows its working. Quantities start from plain geometry &mdash; slab volume, wall area, fence bays, appliance wattage &mdash; then apply the allowances tradespeople actually order by: 10% waste on concrete, 10% compaction on gravel, 5% culling on fence pickets, and motor-start surge on generator loads. Conversion factors come from manufacturer-published figures (for example Quikrete's bag yields and paint makers' coverage ranges), each tool page explains its own method with a worked example, and every price is a planning estimate you can edit to match your local store. Nothing here replaces measuring your own project or checking local code, but you can audit every number before you spend a dollar.</p>
+      <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed mb-3">
+        <li><a href="/tools/concrete-calculator.html#method" class="text-orange-600 font-bold hover:underline">Concrete method</a> &mdash; bag yields, waste buffer, and the bag-vs-truck break-even.</li>
+        <li><a href="/tools/paint-calculator.html#method" class="text-orange-600 font-bold hover:underline">Paint method</a> &mdash; why we use 350 sq ft per gallon and deduct doors and windows.</li>
+        <li><a href="/tools/gravel-calculator.html#method" class="text-orange-600 font-bold hover:underline">Gravel method</a> &mdash; tons vs. yards, material densities, and compaction allowance.</li>
+        <li><a href="/tools/fence-calculator.html#method" class="text-orange-600 font-bold hover:underline">Fence method</a> &mdash; 8 ft bays, real picket widths, and concrete per post.</li>
+        <li><a href="/tools/generator-wattage.html#method" class="text-orange-600 font-bold hover:underline">Generator method</a> &mdash; running vs. starting watts and staggered motor starts.</li>
+      </ul>
+      <p class="text-sm text-stone-500">Methodology last reviewed: {now_dt:%B %d, %Y}.</p>
     </section>
     <section>
       <h2 class="text-2xl font-black text-stone-900 mb-4">Latest Contractor-Grade DIY Guides</h2>

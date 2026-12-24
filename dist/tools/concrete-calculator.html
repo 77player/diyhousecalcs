@@ -110,6 +110,32 @@
       run();
     })();
     </script>
+    <section id="method" class="mt-8 bg-white rounded-2xl border border-stone-200 p-6 sm:p-8">
+      <h2 class="text-2xl font-black text-stone-900 mb-3">How the bag count is worked out</h2>
+      <p class="text-stone-700 leading-relaxed mb-3">A slab is just a flat box, so the math starts with volume: length &times; width &times; thickness (converted from inches to feet by dividing by 12) gives cubic feet, and dividing by 27 converts that to cubic yards &mdash; the unit ready-mix trucks sell by. We then add a 10% waste buffer before converting to bags. That buffer is not padding for its own sake: subgrade is never perfectly level, forms bow slightly under wet concrete, and a wheelbarrow or two always ends up as spillage and screed waste. Ordering the exact geometric volume is how a pour runs short with the last corner still open.</p>
+      <p class="text-stone-700 leading-relaxed mb-3">Bag yields come from the mix manufacturers' published figures. Quikrete, whose bagged mixes are the ones most US hardware stores stock, rates an 80 lb bag at about 0.60 cubic feet of placed concrete, a 60 lb bag at about 0.45 cubic feet, and a 40 lb bag at about 0.30 cubic feet. Those are the divisors used above, and the result is always rounded up to whole bags &mdash; you cannot buy 0.4 of a bag, and an unopened spare bag is returnable while a short pour is not fixable.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Worked example: a 10&times;12 ft patio, 4 inches thick</h3>
+      <ol class="list-decimal pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li>Volume: 10 ft &times; 12 ft &times; (4 &divide; 12) ft = 40.0 cubic feet.</li>
+        <li>Add 10% waste: 40.0 &times; 1.10 = 44.0 cubic feet, which is 44.0 &divide; 27 &asymp; 1.63 cubic yards.</li>
+        <li>80 lb bags: 44.0 &divide; 0.60 = 73.3, rounded up to <strong>74 bags</strong>.</li>
+        <li>Estimated bag cost at the default $6.25/bag planning price: 74 &times; $6.25 &asymp; <strong>$463</strong> (estimate only &mdash; edit the price field to your store's shelf price).</li>
+      </ol>
+      <p class="text-stone-700 leading-relaxed mt-3">At roughly 1.6 cubic yards this patio is still bag territory. Once a pour passes about 2 cubic yards, the calculator flags ready-mix, because truck minimums and short-load fees start to beat hauling and mixing 90-plus bags by hand.</p>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Where slab estimates usually go wrong</h3>
+      <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li><strong>Forgetting the gravel sub-base.</strong> The concrete is only the top layer. A 4-inch compacted crushed-stone base under the slab needs its own yardage &mdash; the shopping list includes it, but people who price only the bags under-budget the job.</li>
+        <li><strong>Trusting the nominal thickness.</strong> If the excavated base dips half an inch in the middle, a "4-inch" slab is really 4.5 inches there, which is over 10% more volume on its own. That is exactly what the waste buffer is for; on visibly uneven ground, switch it to 15%.</li>
+        <li><strong>Mixing speed vs. bag count.</strong> Seventy-four bags mixed one or two at a time in a drum mixer takes hours, and the first-placed concrete starts setting while the last is still dry powder. For pours this size, plan on a helper, a rented mixer, or split the slab into two pours with a proper joint.</li>
+        <li><strong>Skipping form boards and reinforcement in the budget.</strong> Lumber forms, wire mesh or rebar, an edger and curing compound are small line items individually, but together they routinely add $80&ndash;$150 (estimate) that first-timers forget.</li>
+      </ul>
+      <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Concrete questions, answered straight</h3>
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How many 80 lb bags do I need for a 10x10 slab?</div><div class="text-sm text-stone-700">At 4 inches thick with 10% waste: 10 &times; 10 &times; (4&divide;12) &times; 1.10 = 36.7 cubic feet, &divide; 0.60 &asymp; 62 bags, or about 1.36 cubic yards. That is roughly 4,960 lb of dry mix &mdash; check your truck or trailer payload before loading it all in one trip.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">When is a ready-mix truck cheaper than bags?</div><div class="text-sm text-stone-700">Usually somewhere around 1.5&ndash;2 cubic yards. Below that, truck minimum-order and short-load fees (often a $450-ish floor, estimate) exceed the bag cost. Above it, bags lose on both price and labor: 2 cubic yards is about 100 eighty-pound bags to lift, mix and place before the first batch sets.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">Should I buy 60 lb or 80 lb bags?</div><div class="text-sm text-stone-700">Per cubic foot, 80 lb bags are normally the cheaper buy, and the calculator prices them that way. The case for 60 lb bags is your back: if you are carrying bags through a side gate or up steps, the extra few dollars (estimate) is cheaper than a strained shoulder mid-pour.</div></div>
+      </div>
+    </section>
   </main>
 
   <footer class="bg-stone-900 text-stone-300 mt-16">
