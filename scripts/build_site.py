@@ -3,6 +3,7 @@ import email.utils
 import html
 import json
 import math
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -225,15 +226,47 @@ def generate_pin_image(out_path, badge, headline, subline, cards):
     return out_path.stat().st_size
 
 
+def extensionless_path(path):
+    """Cloudflare serves these pages extensionless and 301s .html to it,
+    so canonical/sitemap/internal links must use the extensionless form."""
+    path=str(path or "/")
+    suffix=""
+    for marker in ("?","#"):
+        if marker in path:
+            path,tail=path.split(marker,1); suffix=marker+tail; break
+    if path.endswith("/index.html"): path=path[:-len("index.html")]
+    elif path.endswith(".html"): path=path[:-len(".html")]
+    return (path or "/")+suffix
+
+def normalize_url(url):
+    url=str(url)
+    return SITE_URL+extensionless_path(url[len(SITE_URL):] or "/") if url.startswith(SITE_URL) else url
+
+def normalize_html_links(markup):
+    pattern=re.compile(r'(href=)(["\'])((?:'+re.escape(SITE_URL)+r')?/[^"\'<>]*?\.html)((?:[?#][^"\'<>]*)?)\2')
+    def repl(m):
+        prefix,quote,target,suffix=m.groups()
+        target=normalize_url(target) if target.startswith(SITE_URL) else extensionless_path(target)
+        return f"{prefix}{quote}{target}{suffix or ''}{quote}"
+    return pattern.sub(repl,markup)
+
+
 def render_page(title, desc, body_html, canonical_path="/", schema_json=None, og_image=None):
+    canonical_path=extensionless_path(canonical_path)
+    body_html=normalize_html_links(body_html)
     adsense_tag = (
         f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
         if ADSENSE_CLIENT
         else "<!-- AdSense activates once ADSENSE_CLIENT is set -->"
     )
     og_img = f'<meta property="og:image" content="{og_image}" />' if og_image else ""
-    schema_tag = f'<script type="application/ld+json">{json.dumps(schema_json, ensure_ascii=False)}</script>' if schema_json else ""
-    return f"""<!DOCTYPE html>
+    def _norm_schema(v):
+        if isinstance(v,str): return normalize_url(v)
+        if isinstance(v,list): return [_norm_schema(x) for x in v]
+        if isinstance(v,dict): return {k:_norm_schema(x) for k,x in v.items()}
+        return v
+    schema_tag = f'<script type="application/ld+json">{json.dumps(_norm_schema(schema_json), ensure_ascii=False)}</script>' if schema_json else ""
+    return normalize_html_links(f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -312,7 +345,7 @@ def render_page(title, desc, body_html, canonical_path="/", schema_json=None, og
     </div>
   </footer>
 </body>
-</html>"""
+</html>""")
 
 
 def shopping_buttons_html(list_id):
@@ -750,8 +783,8 @@ def build_rss(items):
         xml_items.append(
             "    <item>\n"
             f"      <title>{html.escape(it['title'])}</title>\n"
-            f"      <link>{html.escape(it['link'])}</link>\n"
-            f"      <guid isPermaLink=\"true\">{html.escape(it['link'])}</guid>\n"
+            f"      <link>{html.escape(normalize_url(it['link']))}</link>\n"
+            f"      <guid isPermaLink=\"true\">{html.escape(normalize_url(it['link']))}</guid>\n"
             f"      <pubDate>{it['pubDate']}</pubDate>\n"
             f"      <description>{html.escape(it['desc'])}</description>\n"
             f"      <enclosure url=\"{html.escape(it['img_url'])}\" length=\"{it['img_len']}\" type=\"image/png\" />\n"
@@ -1004,7 +1037,7 @@ def build():
 
     # 10. robots.txt, sitemap.xml, rss.xml
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
-    sm_entries = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
+    sm_entries = "\n".join(f"  <url><loc>{normalize_url(u)}</loc></url>" for u in urls)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm_entries}\n</urlset>\n', encoding="utf-8")
     (DIST / "rss.xml").write_text(build_rss(rss_items), encoding="utf-8")
     print(f"Built DIYHouseCalcs: {len(urls)} sitemap URLs + {len(rss_items)} Pin PNGs + rss.xml into dist/")
