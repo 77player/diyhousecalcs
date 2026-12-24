@@ -1,0 +1,17 @@
+{
+  "name": "diyhousecalcs",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "diyhousecalcs.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.diyhousecalcs.com",
+      "custom_domain": true
+    }
+  ]
+}
