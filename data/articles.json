@@ -1,5 +1,48 @@
 [
   {
+    "id": "crushed-stone-vs-pea-gravel-driveway-math-2026",
+    "category": "Gravel & Landscaping",
+    "date": "2026-12-26",
+    "title": "Crushed Stone vs Pea Gravel for Driveways: Exact Depth, Tonnage & Compaction Loss Math",
+    "excerpt": "Calculate exact tonnage, compaction loss, and total material costs for a gravel driveway using contractor-grade formulas. Stop guessing your cubic yard requirements and prevent ruts before your first delivery.",
+    "intro": "Standing in your driveway with a shovel while staring down a massive ruted mud pit is a quick way to regret buying decorative landscaping stone. As a contractor, I see homeowners make the catastrophic mistake of dumping rounded pea gravel straight onto soft subgrade every single spring. Pea gravel acts just like ball bearings under car tires; it never locks together, creates deep ruts, and migrates into your lawn within six months. If you want a driveway that supports heavy US pickup trucks and delivery vehicles without sinking, you need angular crushed stone—specifically a graded aggregate base like 3/4-inch minus (often called crusher run or road base) paired with a clean 3/4-inch top layer. Calculating the exact tonnage requires accounting for a standard 20 percent compaction loss and the stark density differences between bulk rock and loose surface stone. Let's break down the exact math, depth requirements, and 2026 regional pricing so you can order precisely what you need without wasting hundreds of dollars on delivery fees or short loads.",
+    "shopping_checklist": [
+      "Crushed aggregate base (3/4-inch minus): Calculate cubic yards and multiply by 1.4 tons per yard, plus a 10% waste buffer",
+      "Geotextile driveway fabric: Purchase heavy-duty woven stabilization fabric covering 100% of your square footage plus 12-inch overlap seams",
+      "Plate compactor (rental): Rent a heavy 200lb vibratory plate compactor for a full weekend to lock down the base aggregate layers",
+      "Long-handled square-point shovel & grading rake: Essential heavy-gauge steel tools for spreading stone evenly across the sub-base"
+    ],
+    "sections": [
+      {
+        "heading": "Exact Depth Formulas, Tonnage Calculations & Compaction Loss Math",
+        "body": "A durable residential driveway requires a minimum total depth of 6 inches, split between a structural base and a wearing course. Start by calculating your surface area in square feet (Length × Width). For a standard 12-foot wide by 50-foot long driveway, you have 600 square feet. To find cubic feet, multiply square footage by your total depth in feet (600 sq ft × 0.5 ft = 300 cubic feet). Convert this to cubic yards by dividing by 27, which gives you 11.11 cubic yards. However, crushed stone undergoes significant settling when vibrated. You must account for a 20 to 25 percent compaction loss. Multiply your loose cubic yards by 1.25 (11.11 × 1.25 = 13.88 compacted cubic yards required). Because stone is sold by the ton rather than the yard, use the standard conversion rate: 1 cubic yard of crushed limestone or granite weighs approximately 1.4 to 1.5 tons when loose. Therefore, 13.88 cubic yards × 1.45 tons/yard equals roughly 20.13 tons of total material. Never skip the 4-inch base layer of 3/4-inch minus crushed stone; the angular fines wedge together under a plate compactor to form a concrete-like sub-base, while your top 2 inches of clean 3/4-inch crushed stone provides proper drainage and a clean finished look."
+      },
+      {
+        "heading": "2026 US Material Cost Comparison: Crushed Stone vs Pea Gravel",
+        "body": "Material pricing varies significantly across US regions based on local quarry access, but 2026 averages reflect a clear distinction between structural aggregates and decorative rock. Bulk crushed stone (3/4-inch minus and clean 3/4-inch surface stone) typically ranges from $28 to $45 per ton at the quarry gate. For our 20-ton driveway example, material costs will run between $560 and $900 before delivery fees, which usually add an extra $150 to $350 depending on your distance from the quarry and whether they use a tri-axle dump truck or a belly dump. Conversely, rounded pea gravel costs $45 to $75 per ton because it requires washing and screening, plus it is frequently marketed as a decorative landscaping product rather than road material. For a 600-square-foot driveway, choosing pea gravel instead of crushed stone will inflate your raw material bill by at least $400. More importantly, factor in long-term maintenance costs: pea gravel requires continuous annual top-offs because the rolling stones scatter into the grass and gutters, whereas a properly compacted crushed stone driveway stabilizes for 5 to 8 years before requiring a minor 1-inch rejuvenating surface layer."
+      },
+      {
+        "heading": "Top 4 DIY Mistakes That Destroy Driveways and Waste Money",
+        "body": "The single most expensive mistake DIYers make is skipping geotextile stabilization fabric. Laying gravel directly on native clay or topsoil guarantees that heavy vehicle tires will push the stone down into the mud within one season, completely ruining your investment. Always strip topsoil down to firm sub-grade, tamp it, and lay a woven stabilization fabric first. The second major error is using rounded pea gravel for the entire depth profile. Pea gravel lacks angular interlock friction, resulting in deep ruts that trap water and strain your vehicle's steering system. Third, homeowners often try to compact a 6-inch lift of stone all at once. You must lay stone in maximum 3-inch lifts, water it down lightly to activate stone dust fines, and run a heavy mechanical plate compactor over each individual layer. Finally, failing to crown the driveway—sloping the center 1 to 2 inches higher than the outer edges—prevents proper rainwater runoff, leading to standing puddles that rapidly soften your base and destroy the structural integrity of your entire layout."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I put pea gravel on top of crushed stone to make it look better?",
+        "a": "No, this is counterproductive. If you dump rounded pea gravel on top of compacted crushed stone, the loose round stones will still act like ball bearings under your tires, sliding off the hard base and scattering across your lawn every time you turn your wheels."
+      },
+      {
+        "q": "How many tons of gravel are in a standard cubic yard?",
+        "a": "One cubic yard of dry, loose crushed stone (granite, limestone, or trap rock) weighs approximately 1.4 to 1.5 tons (2,800 to 3,000 pounds). Wet stone or stone containing heavy fine dust can weigh up to 1.6 tons per cubic yard."
+      },
+      {
+        "q": "Do I really need a permit or engineering for a gravel driveway?",
+        "a": "Most US municipalities do not require building permits for standard residential gravel driveways unless you are cutting a new curb cut onto a public county or state road. However, check local stormwater management rules to ensure your runoff does not adversely impact neighbor properties."
+      }
+    ],
+    "zh_summary": "本文专为美国屋主打造，深度解析车道铺设中碎石与豌豆砾石的本质区别。提供精确的立方码、吨位、20%压实损耗计算公式，对比2026年美国本土材料与运费成本，并指出跳过土工织物布、单次铺太厚等常见DIY施工误区。"
+  },
+  {
     "id": "bedroom-paint-estimation-12x12-2026-12-25",
     "category": "Painting & Interior",
     "date": "2026-12-25",
