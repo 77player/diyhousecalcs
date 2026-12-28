@@ -1,3 +1,3 @@
-### 新文章：6-Foot Cedar vs Pressure-Treated Pine Fence: Full Material List & 10-Year Cost Math
+### 新文章：Portable Power Station Runtime Formula: Real Wh Efficiency & Surge Limits for EcoFlow & Jackery
 
-本文详尽对比了美国市场上6英尺高的雪松与防腐松木隐私围栏的材料清单、立柱间距、混凝土用量计算公式及10年维护总成本，帮助DIY业主在2026年精准控制预算。
+本文为美国房主提供移动储电站（如EcoFlow、Jackery）的实际运行时间计算公式，深入剖析85%逆变器效率、电池深度放电冗余及电机启动浪涌（Surge）的换算逻辑。涵盖2026年主流LiFePO4电池组的市场价格区间、性价比分级，以及避免因空载损耗和逆变器超载导致断电的专业施工建议与避坑指南。

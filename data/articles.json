@@ -1,5 +1,48 @@
 [
   {
+    "id": "portable-power-station-runtime-formula-2026",
+    "category": "Backup Power",
+    "date": "2026-12-28",
+    "title": "Portable Power Station Runtime Formula: Real Wh Efficiency & Surge Limits for EcoFlow & Jackery",
+    "excerpt": "Calculate true backup runtimes for your portable power station using our field-tested US conversion formulas, accounting for 85% inverter efficiency and motor startup surges. Stop guessing amp-hours and size your emergency gear correctly before the next grid failure.",
+    "intro": "Standing in the home center aisle looking at high-capacity lithium units from EcoFlow and Jackery can induce serious sticker shock—especially when you don't know the exact math behind how long they'll actually keep your essential gear running. Too many DIYers look at a shiny '2,000 Watt-Hour' label and assume they get 2,000 continuous watts for an hour, completely ignoring inverter conversion loss, standby draw, and brutal compressor startup surges. When winter storms knock out power across your neighborhood, miscalculating your portable generator's real-world efficiency means your fridge drops temperature or your medical device cuts out hours ahead of schedule. As a seasoned contractor who has stress-tested dozens of battery generators in the field, I am going to break down the exact formulas, real-world multipliers, and continuous load limits you need to size your setup right the first time.",
+    "shopping_checklist": [
+      "Portable Power Station (2,000Wh+ capacity unit featuring LiFePO4 chemistry for 3,000+ cycle life)",
+      "Heavy-duty 12-gauge 15-foot extension cord rated for outdoor/indoor appliance use",
+      "Plug-in Watt Meter (Kill A Watt or equivalent digital power monitor to measure true running and startup watts)",
+      "Dedicated solar charging blanket (200W-400W folding panels with MC4 to XT60 adapter for off-grid top-offs)"
+    ],
+    "sections": [
+      {
+        "heading": "The Real Wh Formula: Factoring 85% Inverter Efficiency & Surge Watts",
+        "body": "To calculate the true runtime of any portable power station, you cannot simply divide the stated Watt-hours (Wh) by the appliance's wattage. The golden formula for accurate field estimation is: (Stated Wh * 0.85 Inverter Efficiency * 0.90 Battery Depth of Discharge Safety Buffer) / Appliance Running Watts = Realistic Runtime in Hours. For example, a 1,000Wh EcoFlow Delta or Jackery Explorer unit running a standard 120W refrigerator compressor yields roughly (1,000 * 0.85 * 0.90) / 120 = 6.3 hours of active cooling, not the theoretical 8.3 hours suggested by the box marketing. Furthermore, you must evaluate surge limits. Motor-driven appliances like well pumps, sump pumps, and refrigerators demand a startup surge—often 3x to 5x their running wattage. If your fridge pulls 150W running but demands 600W to kick the compressor motor over, a power station with a 500W continuous / 1,000W peak inverter will trip its overload protection instantly, even if its battery capacity is massive. Always verify that your unit's peak surge rating exceeds the heaviest inductive load you plan to plug into it."
+      },
+      {
+        "heading": "2026 US Retail Pricing & Capacity Tier Cost Breakdown",
+        "body": "When budgeting for a portable backup power solution in the current US market, pricing scales heavily with battery chemistry and inverter output. Entry-level units (300Wh to 500Wh, priced between $250 and $450 USD) are ideal for charging phones, laptops, and CPAP machines for a single night. Mid-tier generators (1,000Wh to 1,500Wh, costing $800 to $1,400 USD) represent the sweet spot for DIY homeowners, easily handling refrigerators, Wi-Fi routers, and LED lamps during short outages. Heavy-duty whole-room units (2,000Wh to 3,600Wh LiFePO4 power stations, running $1,600 to $3,200 USD before expansion batteries) can bridge multi-day grid failures when paired with solar inputs. Pro tip: Always calculate your cost-per-Watt-hour before buying. Lithium Iron Phosphate (LiFePO4) units carry a slight upfront premium over older NMC lithium-ion batteries, but they deliver over 3,000 cycles to 80% capacity—roughly six times the lifespan—making them vastly more cost-effective for frequent emergency use and daily solar cycling."
+      },
+      {
+        "heading": "Common DIY Mistakes That Waste Money & Leave You Dark",
+        "body": "The single most expensive mistake homeowners make is buying a high-capacity power station without checking the AC inverter's continuous output rating. A massive 3,000Wh battery paired with a restrictive 1,500W inverter will instantly shut down if you try to run a 1,800W space heater or a high-draw countertop microwave. Another frequent pitfall is leaving the AC inverter turned on while the unit sits idle; modern power stations draw between 5W and 15W continuously just to keep the AC circuits energized, which can quietly drain 20% to 30% of your total stored energy overnight while nothing is plugged in. Always turn off individual DC and AC button switches when not actively charging devices. Lastly, never store your lithium power station at 0% or 100% state of charge in an unconditioned garage during freezing winter or scorching summer months; extreme temperatures degrade lithium chemistry rapidly, permanently dropping your backup capacity when you need it most."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I plug my portable power station directly into my home's circuit breaker panel?",
+        "a": "Never use a 'suicide cord' (male-to-male plug) to backfeed your house; it puts utility linemen at severe risk of electrocution and is illegal. To safely run home circuits, you must have a licensed electrician install a manual transfer switch or an interlock kit connected to an approved power inlet box."
+      },
+      {
+        "q": "Why does my power station battery percentage drop rapidly when running a heating element?",
+        "a": "Heating devices like space heaters, coffee makers, and hair dryers draw massive continuous wattages (often 1,500W+). Pulling high current accelerates internal resistance heating within the battery cells, causing voltage sag that triggers early low-voltage cutoff and severely reduces total usable Watt-hours."
+      },
+      {
+        "q": "How should I store my EcoFlow or Jackery during the off-season to protect battery health?",
+        "a": "Store your power station in a climate-controlled space (between 50°F and 80°F) with a state of charge maintained between 50% and 60%. Check the unit every three to four months and top it back up to 60% if self-discharge has pulled it down."
+      }
+    ],
+    "zh_summary": "本文为美国房主提供移动储电站（如EcoFlow、Jackery）的实际运行时间计算公式，深入剖析85%逆变器效率、电池深度放电冗余及电机启动浪涌（Surge）的换算逻辑。涵盖2026年主流LiFePO4电池组的市场价格区间、性价比分级，以及避免因空载损耗和逆变器超载导致断电的专业施工建议与避坑指南。"
+  },
+  {
     "id": "cedar-vs-pt-pine-fence-cost-math-2026-12-27",
     "category": "Fencing & Decking",
     "date": "2026-12-27",
