@@ -1,5 +1,48 @@
 [
   {
+    "id": "exterior-house-painting-siding-texture-primer-spray-loss-2026",
+    "category": "Painting & Interior",
+    "date": "2026-12-30",
+    "title": "Exterior House Painting Material Estimate: Siding Texture Factors, Primer & Spray Loss Math",
+    "excerpt": "Stop running out of paint mid-project by factoring in rough T1-11 texture, masonry porosity, and airless sprayer transfer efficiency. Use our contractor-grade calculation formulas to buy the exact gallons of primer and finish coat needed for your home's exterior.",
+    "intro": "Standing in the paint aisle staring at a wall of gallon cans while holding a tape measure is a rite of passage for DIY homeowners, but it is also an expensive guessing game. Most paint calculators online assume a completely flat, smooth drywall surface painted under laboratory conditions—a dangerous fiction when you are facing weathered cedar clapboard, deeply grooved T1-11 plywood, or porous stucco. Exterior painting requires accounting for three profit-killing variables: siding texture expansion factors that increase surface area by 15% to 40%, mandatory bonding primer for bare substrates, and the undeniable overspray waste factor inherent to airless paint sprayers. As your Senior Building Materials Editor at DIYHouseCalcs.com, I am going to walk you through the exact mathematical formulas professional painting contractors use to size exterior paint jobs down to the final gallon, ensuring you never make a frantic third trip to the home center on a Saturday afternoon.",
+    "shopping_checklist": [
+      "High-grade exterior acrylic latex paint: Calculate total adjusted square footage divided by 350 sq ft per gallon, plus 15% waste",
+      "Exterior masonry/wood bonding primer: 1 gallon covers approximately 200 to 300 sq ft depending on substrate porosity",
+      "High-output airless paint sprayer with 515 or 517 reversible tips and 50-foot pressure hose",
+      "Microfiber paint roller covers (3/4-inch nap for rough wood/stucco, 1/2-inch for smooth lap siding) and heavy-duty drop cloths"
+    ],
+    "sections": [
+      {
+        "heading": "H2 Siding Texture Multipliers & The Spray Loss Formula",
+        "body": "Calculating exterior paint starts with measuring the perimeter of your house and multiplying by the wall height to get the gross square footage, then subtracting doors and windows. However, that flat footprint is merely a starting point. Siding texture dramatically alters true surface area. Smooth metal or vinyl lap siding has a texture factor of 1.0, but standard smooth wood lap requires 1.15 to account for the overlap. Rough-sawn cedar, board-and-batten, and T1-11 siding demand a 1.25 multiplier, while heavily textured stucco or split-face block can easily hit 1.40 due to deep crevices. Once you have your True Surface Area (TSA = Perimeter x Height x Texture Multiplier), you must factor in application method. If you are rolling and brushing, plan for 350 square feet of coverage per gallon of finish paint. If you are using an airless sprayer, transfer efficiency drops due to wind drift and atomization loss, meaning your practical coverage drops to roughly 250 to 280 square feet per gallon. Let's look at a standard 2,000 sq ft exterior wall footprint with T1-11 siding (multiplier 1.25), yielding 2,500 true square feet. For a two-coat finish applied via airless sprayer, your math looks like this: 2,500 sq ft x 2 coats = 5,000 total application square feet. Dividing 5,000 by 260 sq ft per gallon (factoring spray loss) equals 19.2 gallons. Add a 10% safety buffer, and your final shopping list requires 22 gallons of finish paint."
+      },
+      {
+        "heading": "H2 2026 US Material Cost Breakdown & Substrate Primer Math",
+        "body": "In 2026, exterior painting material costs reflect steady pricing for acrylic resins and titania pigments. Premium 100% acrylic exterior latex paints at national home improvement centers like The Home Depot or Lowe's range from $55 to $85 per gallon, while specialty elastomeric masonry coatings and high-end exterior primers run $45 to $70 per gallon. Skipping primer on bare wood, chalky old paint, or fresh masonry is the single fastest way to cause premature peeling, which completely invalidates your labor investment. Primers have lower solid content and higher absorption rates; expect a coverage rate of 200 sq ft per gallon on porous unpainted stucco or weathered T1-11, versus 300 sq ft on previously painted, sound surfaces. For our 2,500 true sq ft T1-11 example requiring a full prime coat, you will need roughly 10 gallons of exterior wood primer at an average of $55/gallon ($550), plus 22 gallons of topcoat at $75/gallon ($1,650), bringing total raw material expenses to roughly $2,200 before tax and sundries like tape, caulk, and roller covers. Pro tip: Always buy tinted primer if your finish coat is a deep red, dark blue, or charcoal gray. Tinting the primer toward the final color prevents 'hot spotting' and saves you from needing a third topcoat to achieve complete color saturation."
+      },
+      {
+        "heading": "H2 Avoiding Common DIY Paint Calculation Traps",
+        "body": "The most frequent mistake DIYers make is failing to subtract large openings or, conversely, subtracting every single window pane and door frame. As a rule of thumb, only subtract windows and doors if the combined opening exceeds 50 square feet; otherwise, the cutout math is offset entirely by the extra cutting-in waste and trim painting edges. Another costly trap is ignoring sheen and weather windows. Satin and semi-gloss finishes require meticulous surface prep because sheen highlights surface imperfections on rough wood, forcing homeowners to apply extra back-brushing and consuming more material. Furthermore, calculating paint without accounting for temperature and humidity limits will ruin your math. Painting outside recommended manufacturer windows (typically 50°F to 90°F) causes flashing, uneven drying, and bubbling, forcing you to scrape and repaint sections entirely. Always buy all your finish paint in a single batch, or 'box' (intermix) multiple gallons in a 5-gallon bucket to ensure zero batch-to-batch color variation across different sides of the house exposed to varying UV angles."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do I calculate paint for gables and peaks?",
+        "a": "Treat gable ends as triangles. Multiply the width of the house at the base of the gable by the height from the soffit to the peak, then divide by 2. Apply your siding texture multiplier to this triangular area just like the rest of the exterior walls."
+      },
+      {
+        "q": "Should I always prime before painting exterior siding?",
+        "a": "You must prime bare wood, raw masonry, chalky surfaces, and areas where old paint has been scraped down to the substrate. If you are painting over sound, previously painted exterior paint of a similar color and sheen in good condition, a self-priming paint can often be used for a 2-coat application."
+      },
+      {
+        "q": "How much paint is actually lost when using an airless sprayer?",
+        "a": "Airless sprayers typically lose 15% to 25% of their material to overspray, wind drift, and fluid left in lines compared to traditional roller application. Always adjust your coverage rate downward by roughly 20% when estimating gallons for a spray application."
+      }
+    ],
+    "zh_summary": "本文为美国房主提供专业级的户外房屋涂料用量计算指南，重点解析了挂板纹理修正系数（如粗糙T1-11和水泥抹灰）、底漆多孔性消耗以及无气喷涂机的漆料损耗率。文内附带2026年美国建材市场零售价、用量计算公式及常见DIY误区，助您精确估算涂料与底漆用量。"
+  },
+  {
     "id": "concrete-slab-thickness-rebar-gravel-2026-12-29",
     "category": "Concrete & Patio",
     "date": "2026-12-29",
