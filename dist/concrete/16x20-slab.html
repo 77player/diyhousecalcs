@@ -53,14 +53,19 @@
         <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold uppercase">Interactive Estimator + 2026 Local Pricing</span>
         <span class="text-xs text-stone-500">Includes 10% waste buffer &amp; bag-vs-truck check</span>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5 no-print">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5 no-print">
         <div><label class="block text-xs font-bold text-stone-600 mb-1">Length (ft)</label><input id="cLen" type="number" step="0.5" value="16" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
         <div><label class="block text-xs font-bold text-stone-600 mb-1">Width (ft)</label><input id="cWid" type="number" step="0.5" value="20" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
         <div><label class="block text-xs font-bold text-stone-600 mb-1">Thickness (in)</label><select id="cThk" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold"><option value="4" selected>4" (Patio/Walkway)</option><option value="5">5" (Heavy Patio)</option><option value="6" >6" (Driveway/Garage)</option></select></div>
-        <div><label class="block text-xs font-bold text-stone-600 mb-1">80lb Bag Price ($)</label><input id="cP80" type="number" step="0.25" value="6.25" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
         <div><label class="block text-xs font-bold text-stone-600 mb-1">Waste Buffer</label><select id="cWaste" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold"><option value="1.0">0% Exact</option><option value="1.1" selected>10% Standard</option><option value="1.15">15% Uneven Base</option></select></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">80lb Bag Price ($)</label><input id="cP80" type="number" step="0.25" min="0" value="6.25" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Ready-Mix Price ($/yd&sup3;)</label><input id="cTruckRate" type="number" step="5" min="0" value="165" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Delivery / Short-Load Fee ($)</label><input id="cTruckFee" type="number" step="10" min="0" value="150" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Truck Minimum Order (yd&sup3;)</label><input id="cTruckMin" type="number" step="0.5" min="0" value="2" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
       </div>
-      <div id="cMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+      <p class="text-xs text-stone-500 -mt-2 mb-4 no-print">Bag-vs-truck verdict compares your actual numbers: bags &times; bag price vs. ready-mix (billable yards, incl. the minimum order, &times; $/yd&sup3; + delivery/short-load fee). Edit any price to your local quote and the verdict updates.</p>
+      <div id="cMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+      <div id="cVerdict" role="status" class="rounded-xl border-2 border-orange-300 bg-orange-50 p-4 mb-5 text-stone-900"></div>
       <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
         <div class="font-extrabold text-stone-900 text-sm mb-2">Printable Hardware Store Shopping List (Home Depot / Lowe's)</div>
         <ul id="cShopList" class="text-sm text-stone-700 space-y-1.5 list-disc pl-5"></ul>
@@ -87,32 +92,48 @@
         const L = Math.max(1, parseFloat(document.getElementById("cLen").value)||10);
         const W = Math.max(1, parseFloat(document.getElementById("cWid").value)||12);
         const T = parseFloat(document.getElementById("cThk").value)||4;
-        const P80 = Math.max(1, parseFloat(document.getElementById("cP80").value)||6.25);
+        function price(id, dflt){ const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? dflt : Math.max(0, v); }
+        const P80 = price("cP80", 6.25);
+        const truckRate = price("cTruckRate", 165);
+        const truckFee = price("cTruckFee", 150);
+        const truckMin = price("cTruckMin", 2);
         const WF = parseFloat(document.getElementById("cWaste").value)||1.1;
         const cuft = L * W * (T / 12) * WF;
         const cuyd = cuft / 27;
         const bags80 = Math.ceil(cuft / 0.60);
         const bags60 = Math.ceil(cuft / 0.45);
         const cost80 = bags80 * P80;
-        const truckCost = Math.max(450, cuyd * 165 + 150);
+        const billableYd = Math.max(cuyd, truckMin);
+        const truckCost = billableYd * truckRate + truckFee;
+        const diff = cost80 - truckCost; // >0: truck cheaper; <0: bags cheaper
+        const closeCall = Math.abs(diff) <= Math.max(10, 0.02 * Math.min(cost80, truckCost));
+        const verdict = closeCall
+          ? `Close call: bags $${cost80.toFixed(0)} vs. ready-mix $${truckCost.toFixed(0)} &mdash; within $${Math.abs(diff).toFixed(0)} of each other, so decide on labor and timing, not price.`
+          : (diff > 0
+            ? `Ready-mix truck is cheaper by $${diff.toFixed(0)}: $${truckCost.toFixed(0)} delivered vs. $${cost80.toFixed(0)} in bags (${bags80} bags @ $${P80.toFixed(2)}). Bagged mix is NOT the cheaper option at these prices.`
+            : `Bagged mix is cheaper by $${Math.abs(diff).toFixed(0)}: $${cost80.toFixed(0)} in bags (${bags80} bags @ $${P80.toFixed(2)}) vs. $${truckCost.toFixed(0)} for ready-mix delivered.`);
         const perim = 2 * (L + W);
         const formBoards = Math.ceil(perim / 8);
         const gravelCuyd = ((L * W * (4/12)) / 27).toFixed(2);
         document.getElementById("cMetrics").innerHTML = [
           ["80 lb Bags Needed", bags80 + " bags", "Est. $" + cost80.toFixed(0) + " @ $" + P80.toFixed(2) + "/bag"],
           ["60 lb Bags Needed", bags60 + " bags", "Easier to carry (~$" + (bags60 * (P80 * 0.8)).toFixed(0) + ")"],
-          ["Cubic Yards (w/ Waste)", cuyd.toFixed(2) + " yd³", cuyd >= 2.0 ? "Consider Ready-Mix (~$" + truckCost.toFixed(0) + ")" : "Bagged mix is cheaper than truck"],
+          ["Cubic Yards (w/ Waste)", cuyd.toFixed(2) + " yd³", "Ready-mix est. $" + truckCost.toFixed(0) + " (" + billableYd.toFixed(2) + " yd³ billed incl. minimum + $" + truckFee.toFixed(0) + " fee)"],
           ["Slab Area", (L*W).toFixed(0) + " sq ft", T + '" thick · ' + cuft.toFixed(1) + " cu ft"]
         ].map(([k,v,n])=>`<div class="rounded-xl bg-stone-50 border border-stone-200 p-3.5"><div class="text-xs font-bold text-stone-500">${k}</div><div class="text-2xl font-black text-orange-600 my-0.5">${v}</div><div class="text-xs text-stone-600">${n}</div></div>`).join("");
+        document.getElementById("cVerdict").innerHTML = `<div class="font-black text-base mb-1">Bag vs. truck verdict</div><p class="text-sm leading-relaxed">${verdict}</p><p class="text-xs text-stone-600 mt-1">Ready-mix math: ${billableYd.toFixed(2)} yd&sup3; billed (you need ${cuyd.toFixed(2)} yd&sup3;, minimum order ${truckMin} yd&sup3;) &times; $${truckRate.toFixed(0)}/yd&sup3; + $${truckFee.toFixed(0)} delivery/short-load fee = $${truckCost.toFixed(0)}. Bag math: ${bags80} bags &times; $${P80.toFixed(2)} = $${cost80.toFixed(0)}. Estimates only &mdash; enter your local quotes above.</p>`;
+        const concreteLine = (!closeCall && diff > 0)
+          ? `<b>Order ${cuyd.toFixed(2)} yd&sup3; Ready-Mix Concrete</b> (${billableYd.toFixed(2)} yd&sup3; billed incl. minimum order) — approx. $${truckCost.toFixed(0)} delivered, cheaper than ${bags80} bags at $${cost80.toFixed(0)}`
+          : `<b>${bags80} × 80 lb Concrete Mix Bags</b> (or ${bags60} × 60 lb bags) — approx. $${cost80.toFixed(0)} (ready-mix alternative: ~$${truckCost.toFixed(0)} delivered)`;
         document.getElementById("cShopList").innerHTML = [
-          `<b>${bags80} × 80 lb Concrete Mix Bags</b> (or ${bags60} × 60 lb bags) — approx. $${cost80.toFixed(0)}`,
+          concreteLine,
           `<b>${formBoards} × 2x4x8 ft Lumber Form Boards</b> + 1 box 3" exterior deck screws`,
           `<b>${gravelCuyd} cu yd Crushed Gravel Base</b> (4" compacted sub-base under slab)`,
           `<b>Wire Mesh or #3 Rebar Grid</b> (for ${L}x${W} ft reinforcement) + Concrete Edger & Magnesium Float`,
           `<b>Concrete Sealer / Curing Compound</b> (1 gallon covers ~200–300 sq ft)`
         ].map(x=>`<li>${x}</li>`).join("");
       }
-      ["cLen","cWid","cThk","cP80","cWaste"].forEach(id=>document.getElementById(id).addEventListener("input", run));
+      ["cLen","cWid","cThk","cP80","cWaste","cTruckRate","cTruckFee","cTruckMin"].forEach(id=>document.getElementById(id).addEventListener("input", run));
       run();
     })();
     </script>

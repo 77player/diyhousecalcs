@@ -376,14 +376,19 @@ def concrete_calc_html(def_l=10, def_w=12, def_t=4):
         <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold uppercase">Interactive Estimator + 2026 Local Pricing</span>
         <span class="text-xs text-stone-500">Includes 10% waste buffer &amp; bag-vs-truck check</span>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5 no-print">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5 no-print">
         <div><label class="block text-xs font-bold text-stone-600 mb-1">Length (ft)</label><input id="cLen" type="number" step="0.5" value="{def_l}" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
         <div><label class="block text-xs font-bold text-stone-600 mb-1">Width (ft)</label><input id="cWid" type="number" step="0.5" value="{def_w}" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
         <div><label class="block text-xs font-bold text-stone-600 mb-1">Thickness (in)</label><select id="cThk" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold"><option value="4" {'selected' if def_t==4 else ''}>4" (Patio/Walkway)</option><option value="5">5" (Heavy Patio)</option><option value="6" {'selected' if def_t==6 else ''}>6" (Driveway/Garage)</option></select></div>
-        <div><label class="block text-xs font-bold text-stone-600 mb-1">80lb Bag Price ($)</label><input id="cP80" type="number" step="0.25" value="6.25" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
         <div><label class="block text-xs font-bold text-stone-600 mb-1">Waste Buffer</label><select id="cWaste" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold"><option value="1.0">0% Exact</option><option value="1.1" selected>10% Standard</option><option value="1.15">15% Uneven Base</option></select></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">80lb Bag Price ($)</label><input id="cP80" type="number" step="0.25" min="0" value="6.25" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Ready-Mix Price ($/yd&sup3;)</label><input id="cTruckRate" type="number" step="5" min="0" value="165" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Delivery / Short-Load Fee ($)</label><input id="cTruckFee" type="number" step="10" min="0" value="150" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-stone-600 mb-1">Truck Minimum Order (yd&sup3;)</label><input id="cTruckMin" type="number" step="0.5" min="0" value="2" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold" /></div>
       </div>
-      <div id="cMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
+      <p class="text-xs text-stone-500 -mt-2 mb-4 no-print">Bag-vs-truck verdict compares your actual numbers: bags &times; bag price vs. ready-mix (billable yards, incl. the minimum order, &times; $/yd&sup3; + delivery/short-load fee). Edit any price to your local quote and the verdict updates.</p>
+      <div id="cMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+      <div id="cVerdict" role="status" class="rounded-xl border-2 border-orange-300 bg-orange-50 p-4 mb-5 text-stone-900"></div>
       <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
         <div class="font-extrabold text-stone-900 text-sm mb-2">Printable Hardware Store Shopping List (Home Depot / Lowe's)</div>
         <ul id="cShopList" class="text-sm text-stone-700 space-y-1.5 list-disc pl-5"></ul>
@@ -396,32 +401,48 @@ def concrete_calc_html(def_l=10, def_w=12, def_t=4):
         const L = Math.max(1, parseFloat(document.getElementById("cLen").value)||10);
         const W = Math.max(1, parseFloat(document.getElementById("cWid").value)||12);
         const T = parseFloat(document.getElementById("cThk").value)||4;
-        const P80 = Math.max(1, parseFloat(document.getElementById("cP80").value)||6.25);
+        function price(id, dflt){{ const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? dflt : Math.max(0, v); }}
+        const P80 = price("cP80", 6.25);
+        const truckRate = price("cTruckRate", 165);
+        const truckFee = price("cTruckFee", 150);
+        const truckMin = price("cTruckMin", 2);
         const WF = parseFloat(document.getElementById("cWaste").value)||1.1;
         const cuft = L * W * (T / 12) * WF;
         const cuyd = cuft / 27;
         const bags80 = Math.ceil(cuft / 0.60);
         const bags60 = Math.ceil(cuft / 0.45);
         const cost80 = bags80 * P80;
-        const truckCost = Math.max(450, cuyd * 165 + 150);
+        const billableYd = Math.max(cuyd, truckMin);
+        const truckCost = billableYd * truckRate + truckFee;
+        const diff = cost80 - truckCost; // >0: truck cheaper; <0: bags cheaper
+        const closeCall = Math.abs(diff) <= Math.max(10, 0.02 * Math.min(cost80, truckCost));
+        const verdict = closeCall
+          ? `Close call: bags $${{cost80.toFixed(0)}} vs. ready-mix $${{truckCost.toFixed(0)}} &mdash; within $${{Math.abs(diff).toFixed(0)}} of each other, so decide on labor and timing, not price.`
+          : (diff > 0
+            ? `Ready-mix truck is cheaper by $${{diff.toFixed(0)}}: $${{truckCost.toFixed(0)}} delivered vs. $${{cost80.toFixed(0)}} in bags (${{bags80}} bags @ $${{P80.toFixed(2)}}). Bagged mix is NOT the cheaper option at these prices.`
+            : `Bagged mix is cheaper by $${{Math.abs(diff).toFixed(0)}}: $${{cost80.toFixed(0)}} in bags (${{bags80}} bags @ $${{P80.toFixed(2)}}) vs. $${{truckCost.toFixed(0)}} for ready-mix delivered.`);
         const perim = 2 * (L + W);
         const formBoards = Math.ceil(perim / 8);
         const gravelCuyd = ((L * W * (4/12)) / 27).toFixed(2);
         document.getElementById("cMetrics").innerHTML = [
           ["80 lb Bags Needed", bags80 + " bags", "Est. $" + cost80.toFixed(0) + " @ $" + P80.toFixed(2) + "/bag"],
           ["60 lb Bags Needed", bags60 + " bags", "Easier to carry (~$" + (bags60 * (P80 * 0.8)).toFixed(0) + ")"],
-          ["Cubic Yards (w/ Waste)", cuyd.toFixed(2) + " yd³", cuyd >= 2.0 ? "Consider Ready-Mix (~$" + truckCost.toFixed(0) + ")" : "Bagged mix is cheaper than truck"],
+          ["Cubic Yards (w/ Waste)", cuyd.toFixed(2) + " yd³", "Ready-mix est. $" + truckCost.toFixed(0) + " (" + billableYd.toFixed(2) + " yd³ billed incl. minimum + $" + truckFee.toFixed(0) + " fee)"],
           ["Slab Area", (L*W).toFixed(0) + " sq ft", T + '" thick · ' + cuft.toFixed(1) + " cu ft"]
         ].map(([k,v,n])=>`<div class="rounded-xl bg-stone-50 border border-stone-200 p-3.5"><div class="text-xs font-bold text-stone-500">${{k}}</div><div class="text-2xl font-black text-orange-600 my-0.5">${{v}}</div><div class="text-xs text-stone-600">${{n}}</div></div>`).join("");
+        document.getElementById("cVerdict").innerHTML = `<div class="font-black text-base mb-1">Bag vs. truck verdict</div><p class="text-sm leading-relaxed">${{verdict}}</p><p class="text-xs text-stone-600 mt-1">Ready-mix math: ${{billableYd.toFixed(2)}} yd&sup3; billed (you need ${{cuyd.toFixed(2)}} yd&sup3;, minimum order ${{truckMin}} yd&sup3;) &times; $${{truckRate.toFixed(0)}}/yd&sup3; + $${{truckFee.toFixed(0)}} delivery/short-load fee = $${{truckCost.toFixed(0)}}. Bag math: ${{bags80}} bags &times; $${{P80.toFixed(2)}} = $${{cost80.toFixed(0)}}. Estimates only &mdash; enter your local quotes above.</p>`;
+        const concreteLine = (!closeCall && diff > 0)
+          ? `<b>Order ${{cuyd.toFixed(2)}} yd&sup3; Ready-Mix Concrete</b> (${{billableYd.toFixed(2)}} yd&sup3; billed incl. minimum order) — approx. $${{truckCost.toFixed(0)}} delivered, cheaper than ${{bags80}} bags at $${{cost80.toFixed(0)}}`
+          : `<b>${{bags80}} × 80 lb Concrete Mix Bags</b> (or ${{bags60}} × 60 lb bags) — approx. $${{cost80.toFixed(0)}} (ready-mix alternative: ~$${{truckCost.toFixed(0)}} delivered)`;
         document.getElementById("cShopList").innerHTML = [
-          `<b>${{bags80}} × 80 lb Concrete Mix Bags</b> (or ${{bags60}} × 60 lb bags) — approx. $${{cost80.toFixed(0)}}`,
+          concreteLine,
           `<b>${{formBoards}} × 2x4x8 ft Lumber Form Boards</b> + 1 box 3" exterior deck screws`,
           `<b>${{gravelCuyd}} cu yd Crushed Gravel Base</b> (4" compacted sub-base under slab)`,
           `<b>Wire Mesh or #3 Rebar Grid</b> (for ${{L}}x${{W}} ft reinforcement) + Concrete Edger & Magnesium Float`,
           `<b>Concrete Sealer / Curing Compound</b> (1 gallon covers ~200–300 sq ft)`
         ].map(x=>`<li>${{x}}</li>`).join("");
       }}
-      ["cLen","cWid","cThk","cP80","cWaste"].forEach(id=>document.getElementById(id).addEventListener("input", run));
+      ["cLen","cWid","cThk","cP80","cWaste","cTruckRate","cTruckFee","cTruckMin"].forEach(id=>document.getElementById(id).addEventListener("input", run));
       run();
     }})();
     </script>"""
@@ -577,25 +598,26 @@ def fence_calc_html(def_len=100, def_h=6):
 
 
 def generator_calc_html():
+    # (name, running W, starting W, checked by default, voltage)
     appliances = [
-        ("Refrigerator / Freezer", 150, 800, True),
-        ("Gas Furnace Blower Fan", 600, 1200, True),
-        ("Sump Pump (1/2 HP)", 800, 1800, True),
-        ("Well Pump (1/2 HP, 240V)", 1000, 2200, False),
-        ("Wi-Fi Router, Lights & Laptops", 250, 250, True),
-        ("Microwave (1,000W)", 1000, 1000, False),
-        ("Window AC (10,000 BTU)", 1000, 2200, False),
-        ("Central AC (3-Ton w/ Soft Start)", 3500, 5000, False),
-        ("Electric Water Heater (240V)", 4500, 4500, False),
-        ("CPAP / Medical Device", 60, 60, False),
+        ("Refrigerator / Freezer", 150, 800, True, 120),
+        ("Gas Furnace Blower Fan", 600, 1200, True, 120),
+        ("Sump Pump (1/2 HP)", 800, 1800, True, 120),
+        ("Well Pump (1/2 HP, 240V)", 1000, 2200, False, 240),
+        ("Wi-Fi Router, Lights & Laptops", 250, 250, True, 120),
+        ("Microwave (1,000W)", 1000, 1000, False, 120),
+        ("Window AC (10,000 BTU)", 1000, 2200, False, 120),
+        ("Central AC (3-Ton w/ Soft Start, 240V)", 3500, 5000, False, 240),
+        ("Electric Water Heater (240V)", 4500, 4500, False, 240),
+        ("CPAP / Medical Device", 60, 60, False, 120),
     ]
     rows = []
-    for idx, (name, run_w, start_w, checked) in enumerate(appliances):
+    for idx, (name, run_w, start_w, checked, voltage) in enumerate(appliances):
         chk = "checked" if checked else ""
         rows.append(
             f'<label class="flex items-center justify-between gap-2 p-3 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:border-orange-400">'
             f'<span class="flex items-center gap-2 text-sm font-semibold text-stone-800">'
-            f'<input type="checkbox" class="gen-item w-4 h-4 accent-orange-600" data-name="{html.escape(name)}" data-run="{run_w}" data-surge="{start_w - run_w}" {chk} />'
+            f'<input type="checkbox" class="gen-item w-4 h-4 accent-orange-600" data-name="{html.escape(name)}" data-run="{run_w}" data-surge="{start_w - run_w}" data-voltage="{voltage}" {chk} />'
             f'{html.escape(name)}</span>'
             f'<span class="text-xs font-mono text-stone-500">{run_w}W run / {start_w}W peak</span></label>'
         )
@@ -603,6 +625,7 @@ def generator_calc_html():
     <section class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm print-card">
       <p class="text-sm text-stone-600 mb-4">Check the appliances you need to run simultaneously during a power outage. Starting surge adds the single largest motor spike (staggered startup method).</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5 no-print">{"".join(rows)}</div>
+      <div id="gen240Warning" role="alert" class="hidden mb-5 rounded-xl border-2 border-red-500 bg-red-50 p-4 text-red-900"></div>
       <div id="genMetrics" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5"></div>
       <div class="rounded-xl bg-stone-50 border border-stone-200 p-4">
         <div class="font-extrabold text-stone-900 text-sm mb-2">Printable Backup Power &amp; Safety Shopping List</div>
@@ -613,12 +636,22 @@ def generator_calc_html():
     <script>
     (function(){{
       function run(){{
-        let runW = 0, maxSurge = 0, chosen = [];
+        let runW = 0, maxSurge = 0, chosen = [], loads240 = [];
         document.querySelectorAll(".gen-item:checked").forEach(el=>{{
           runW += parseInt(el.dataset.run);
           maxSurge = Math.max(maxSurge, parseInt(el.dataset.surge));
           chosen.push(el.dataset.name);
+          if (parseInt(el.dataset.voltage) === 240) loads240.push(el.dataset.name);
         }});
+        const needs240 = loads240.length > 0;
+        const warn240 = document.getElementById("gen240Warning");
+        if (needs240) {{
+          warn240.classList.remove("hidden");
+          warn240.innerHTML = `<div class="font-black text-base mb-1">&#9888; 240V output required &mdash; wattage alone is not enough</div><p class="text-sm leading-relaxed">You selected 240V load(s): <b>${{loads240.join(", ")}}</b>. Your generator or power station <b>must provide 120/240V split-phase output</b> (a 240V outlet such as L14-30 or L14-50). A 120V-only generator or power station <b>cannot run these appliances at all</b>, no matter how many watts it is rated for &mdash; check the voltage/output spec, not just the wattage, before you buy.</p>`;
+        }} else {{
+          warn240.classList.add("hidden");
+          warn240.innerHTML = "";
+        }}
         const peakW = runW + maxSurge;
         const recRun = Math.ceil((runW * 1.2) / 500) * 500;
         const recPeak = Math.max(recRun + 1000, Math.ceil((peakW * 1.15) / 500) * 500);
@@ -631,12 +664,14 @@ def generator_calc_html():
           ["2kWh Power Station", batteryHrs + " hrs", "EcoFlow/Jackery @ 85% eff."]
         ].map(([k,v,n])=>`<div class="rounded-xl bg-stone-50 border border-stone-200 p-3.5"><div class="text-xs font-bold text-stone-500">${{k}}</div><div class="text-2xl font-black text-orange-600 my-0.5">${{v}}</div><div class="text-xs text-stone-600">${{n}}</div></div>`).join("");
         const inlet = recRun >= 7500 ? "50-Amp Generator Inlet Box + 6-AWG Cord" : "30-Amp Generator Inlet Box + 10-AWG L14-30 Cord";
-        document.getElementById("genShopList").innerHTML = [
-          `<b>${{recRun.toLocaleString()}}W Running / ${{recPeak.toLocaleString()}}W Starting Inverter or Dual-Fuel Generator</b>`,
+        const shopItems = [
+          `<b>${{recRun.toLocaleString()}}W Running / ${{recPeak.toLocaleString()}}W Starting ${{needs240 ? "120/240V Split-Phase " : ""}}Inverter or Dual-Fuel Generator${{needs240 ? " &mdash; must have 240V output (L14-30/L14-50); do NOT buy a 120V-only model, even if the wattage looks big enough" : ""}}</b>`,
           `<b>${{inlet}}</b> + Panel Interlock Kit (never backfeed a wall outlet)`,
           `<b>2 × 5-Gallon Approved Gas Cans + Fuel Stabilizer</b> (~${{gasGalDay}} gal/day estimated burn)`,
           `<b>Battery-Operated Carbon Monoxide (CO) Detector</b> (run generator 20+ ft outdoors)`
-        ].map(x=>`<li>${{x}}</li>`).join("");
+        ];
+        if (needs240) shopItems.splice(1, 0, `<b>240V check before buying:</b> confirm &ldquo;120/240V split-phase&rdquo; on the spec sheet for ${{loads240.join(", ")}} &mdash; most small inverter generators and power stations are 120V-only and will not power a 240V well pump, water heater or central AC.`);
+        document.getElementById("genShopList").innerHTML = shopItems.map(x=>`<li>${{x}}</li>`).join("");
       }}
       document.querySelectorAll(".gen-item").forEach(el=>el.addEventListener("change", run));
       run();
@@ -663,7 +698,7 @@ TOOL_DEEP_CONTENT = {
         <li>80 lb bags: 44.0 &divide; 0.60 = 73.3, rounded up to <strong>74 bags</strong>.</li>
         <li>Estimated bag cost at the default $6.25/bag planning price: 74 &times; $6.25 &asymp; <strong>$463</strong> (estimate only &mdash; edit the price field to your store's shelf price).</li>
       </ol>
-      <p class="text-stone-700 leading-relaxed mt-3">At roughly 1.6 cubic yards this patio is still bag territory. Once a pour passes about 2 cubic yards, the calculator flags ready-mix, because truck minimums and short-load fees start to beat hauling and mixing 90-plus bags by hand.</p>
+      <p class="text-stone-700 leading-relaxed mt-3">At roughly 1.6 cubic yards this patio is usually still bag territory &mdash; but only at ordinary bag prices. The calculator's verdict is a straight price comparison, not a size rule: bag total (bags &times; your bag price) against ready-mix total (billable yards including the truck's minimum order, &times; your $/yd&sup3; quote, plus the delivery/short-load fee). At the defaults above that is $463 in bags versus 2.00 yd&sup3; billed &times; $165 + $150 fee = $480 for the truck, so bags win narrowly. Raise the bag price, lower the delivery fee, or pour a bigger slab and the same calculator will tell you the truck is cheaper &mdash; edit the four price fields to your local quotes before deciding.</p>
       <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Where slab estimates usually go wrong</h3>
       <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
         <li><strong>Forgetting the gravel sub-base.</strong> The concrete is only the top layer. A 4-inch compacted crushed-stone base under the slab needs its own yardage &mdash; the shopping list includes it, but people who price only the bags under-budget the job.</li>
@@ -674,7 +709,7 @@ TOOL_DEEP_CONTENT = {
       <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Concrete questions, answered straight</h3>
       <div class="space-y-3">
         <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How many 80 lb bags do I need for a 10x10 slab?</div><div class="text-sm text-stone-700">At 4 inches thick with 10% waste: 10 &times; 10 &times; (4&divide;12) &times; 1.10 = 36.7 cubic feet, &divide; 0.60 &asymp; 62 bags, or about 1.36 cubic yards. That is roughly 4,960 lb of dry mix &mdash; check your truck or trailer payload before loading it all in one trip.</div></div>
-        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">When is a ready-mix truck cheaper than bags?</div><div class="text-sm text-stone-700">Usually somewhere around 1.5&ndash;2 cubic yards. Below that, truck minimum-order and short-load fees (often a $450-ish floor, estimate) exceed the bag cost. Above it, bags lose on both price and labor: 2 cubic yards is about 100 eighty-pound bags to lift, mix and place before the first batch sets.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">When is a ready-mix truck cheaper than bags?</div><div class="text-sm text-stone-700">It depends on your prices, which is why the calculator compares totals instead of using a fixed size cutoff. At the default planning prices ($6.25/bag, $165/yd&sup3; ready-mix, $150 delivery/short-load fee, 2 yd&sup3; minimum order) the crossover sits around 1.5&ndash;2 cubic yards: below that, the truck minimum and fees exceed the bag cost; above it, bags lose on both price and labor (2 cubic yards is about 100 eighty-pound bags to lift, mix and place before the first batch sets). Enter your store's bag price and a local ready-mix quote &mdash; including the real delivery fee and minimum order &mdash; and the verdict above flips as soon as the truck total beats the bag total.</div></div>
         <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">Should I buy 60 lb or 80 lb bags?</div><div class="text-sm text-stone-700">Per cubic foot, 80 lb bags are normally the cheaper buy, and the calculator prices them that way. The case for 60 lb bags is your back: if you are carrying bags through a side gate or up steps, the extra few dollars (estimate) is cheaper than a strained shoulder mid-pour.</div></div>
       </div>
     </section>""",
@@ -763,6 +798,7 @@ TOOL_DEEP_CONTENT["generator-wattage"] = """
       </ol>
       <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Safety and sizing traps</h3>
       <ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+        <li><strong>Right watts, wrong voltage.</strong> Well pumps, electric water heaters and central AC typically run on 240V. A generator or power station that only outputs 120V cannot power them at all, however large its wattage rating &mdash; you need a model with 120/240V split-phase output (look for an L14-30 or L14-50 outlet). The calculator flags this in red whenever a 240V appliance is checked.</li>
         <li><strong>Backfeeding a wall outlet.</strong> Never plug a generator into a household outlet to power the panel. It can energize utility lines and endanger line crews, and it is illegal in most jurisdictions. The safe routes are extension cords to individual appliances, or a proper inlet box with an interlock kit or transfer switch installed by an electrician.</li>
         <li><strong>Carbon monoxide.</strong> Run any fuel generator outdoors, at least 20 feet from windows and doors, exhaust pointing away from the house &mdash; and keep a battery CO detector inside. This is the one non-negotiable on the shopping list.</li>
         <li><strong>Everything starting at once.</strong> After an outage, thermostats all call for power simultaneously. Stagger restarts manually: fridge first, let it settle, then the pump, then the furnace.</li>
@@ -770,7 +806,7 @@ TOOL_DEEP_CONTENT["generator-wattage"] = """
       </ul>
       <h3 class="text-lg font-black text-stone-900 mt-6 mb-2">Backup power questions</h3>
       <div class="space-y-3">
-        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">What will a 5,000-watt generator run?</div><div class="text-sm text-stone-700">Typically a fridge and freezer, a sump or well pump, a gas furnace blower, lights and Wi-Fi, and one larger item at a time such as a microwave or a window AC &mdash; provided motor starts are staggered. It will not comfortably run central AC plus an electric water heater together; that is 9,000W-plus territory.</div></div>
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">What will a 5,000-watt generator run?</div><div class="text-sm text-stone-700">Typically a fridge and freezer, a sump or well pump, a gas furnace blower, lights and Wi-Fi, and one larger item at a time such as a microwave or a window AC &mdash; provided motor starts are staggered. It will not comfortably run central AC plus an electric water heater together; that is 9,000W-plus territory. And if it is a 120V-only model, it will not run a 240V well pump or water heater at all &mdash; voltage matters as much as wattage.</div></div>
         <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">Inverter generator or conventional?</div><div class="text-sm text-stone-700">Inverter models produce cleaner power for sensitive electronics, run quieter, and sip fuel at partial load, but cost more per watt. Conventional open-frame units are cheaper per watt and fine for pumps and tools. If a CPAP, home office gear or a modern furnace control board is on your list, inverter power is the safer match.</div></div>
         <div class="p-4 rounded-xl bg-stone-50 border border-stone-200"><div class="font-bold text-stone-900 mb-1">How long will a 2 kWh power station run my fridge?</div><div class="text-sm text-stone-700">A fridge averaging about 150W while running (it cycles on and off, so real average draw is often lower) gives roughly 1,700 usable watt-hours &divide; 150W &asymp; 11 hours of compressor run time, which in practice can stretch across a day of cycling. Add a furnace blower or sump pump and that runtime collapses to a few hours.</div></div>
       </div>
@@ -851,7 +887,7 @@ def build():
             cuyd = cuft / 27.0
             b80 = math.ceil(cuft / 0.60)
             b60 = math.ceil(cuft / 0.45)
-            rows_html.append(f'<tr class="border-t border-stone-200"><td class="py-2.5 px-3 font-bold">{thk}" Thick</td><td class="py-2.5 px-3">{cuyd:.2f} yd³</td><td class="py-2.5 px-3 font-bold text-orange-700">{b80} bags</td><td class="py-2.5 px-3">{b60} bags</td><td class="py-2.5 px-3">${b80*6.25:,.0f} (bags) / ${max(450, cuyd*165+150):,.0f} (truck)</td></tr>')
+            rows_html.append(f'<tr class="border-t border-stone-200"><td class="py-2.5 px-3 font-bold">{thk}" Thick</td><td class="py-2.5 px-3">{cuyd:.2f} yd³</td><td class="py-2.5 px-3 font-bold text-orange-700">{b80} bags</td><td class="py-2.5 px-3">{b60} bags</td><td class="py-2.5 px-3">${b80*6.25:,.0f} (bags) / ${max(2.0, cuyd)*165+150:,.0f} (truck)</td></tr>')
         b80_4 = math.ceil(area * (4/12.0) * 1.1 / 0.60)
         cuyd_4 = area * (4/12.0) * 1.1 / 27.0
         title = f"{l}x{w} Concrete Slab: Exact Bags, Cubic Yards & 2026 Cost"
@@ -1025,15 +1061,63 @@ def build():
     (DIST / "index.html").write_text(render_page("US Home DIY Material & Backup Power Calculators (2026)", "Free concrete, paint, gravel, privacy fence, and home backup generator calculators with 2026 retail cost estimates and printable hardware store shopping lists.", home_body, "/"), encoding="utf-8")
 
     # 9. Build 5 AdSense-Mandatory Trust & Legal Pages
+    privacy_content = f"""
+<h1 class="text-3xl font-black text-stone-900 mb-2">Privacy Policy</h1>
+<p class="text-sm text-stone-500 mb-6">Last updated: December 30, 2026</p>
+<p class="mt-3 text-stone-700 leading-relaxed">This policy explains what information {SITE_NAME} (diyhousecalcs.com) collects, how third parties such as advertising partners may collect information when you use this site, and the choices you have. If anything here is unclear, contact us at <a class="text-orange-600 font-bold" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">Information we collect directly</h2>
+<ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+  <li><strong>No account, no calculator data.</strong> {SITE_NAME} does not require registration, and all calculator math runs locally in your browser. The dimensions, prices and appliance selections you enter are not sent to or stored by us.</li>
+  <li><strong>Email you send us.</strong> If you email us, we receive your email address and whatever you include in the message, and we use it only to reply and to handle your request.</li>
+  <li><strong>Basic server and security logs.</strong> Our hosting provider may automatically log technical information such as your IP address, browser/user-agent string, the pages requested and timestamps, for operating the site, preventing abuse and diagnosing errors.</li>
+</ul>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">Advertising and third-party cookies (Google AdSense)</h2>
+<p class="text-stone-700 leading-relaxed mb-3">We may display advertising on this site. If and when advertising is enabled &mdash; for example, if the site is approved for and begins using Google AdSense &mdash; Google and other third-party advertising vendors and ad networks may collect information about your visits to this and other websites in order to serve, personalize and measure ads. That collection may include:</p>
+<ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+  <li><strong>Cookies and similar technologies.</strong> Third parties, including Google, may place and read cookies, web beacons or similar identifiers on your browser or device as a result of ad serving on this site.</li>
+  <li><strong>Ad-serving data.</strong> Information such as your IP address, device and browser type, approximate location, the pages you view and your interactions with ads may be collected by those third parties.</li>
+  <li><strong>Personalized advertising.</strong> Google may use cookies (including the DoubleClick cookie) to serve ads based on your prior visits to this website and other websites, and to report ad performance.</li>
+</ul>
+<p class="text-stone-700 leading-relaxed mt-3">We do not control the cookies or data collection of Google or other third-party vendors; their use of your information is governed by their own privacy policies. You can learn how Google uses information from sites that use its services at <a class="text-orange-600 font-bold hover:underline" href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">Your choices and opt-outs</h2>
+<ul class="list-disc pl-5 text-stone-700 space-y-1.5 leading-relaxed">
+  <li><strong>Google personalized ads:</strong> you may opt out of personalized advertising through <a class="text-orange-600 font-bold hover:underline" href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> (adssettings.google.com).</li>
+  <li><strong>Third-party vendors:</strong> you may opt out of some third-party vendors' use of cookies for personalized advertising at <a class="text-orange-600 font-bold hover:underline" href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info/choices</a> or via the Network Advertising Initiative at <a class="text-orange-600 font-bold hover:underline" href="https://optout.networkadvertising.org/" rel="noopener">optout.networkadvertising.org</a>.</li>
+  <li><strong>Browser controls:</strong> most browsers let you block or delete cookies and limit tracking in their privacy settings. Blocking cookies may affect how some sites (including ads on this one) work, but our calculators do not require cookies.</li>
+  <li><strong>Consent where required:</strong> where applicable law requires consent for advertising cookies or personalized ads (for example for visitors in the EEA or UK), we will seek that consent before such technologies are used for those purposes, and you may withdraw it through the consent controls provided.</li>
+</ul>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">Outbound and affiliate links</h2>
+<p class="text-stone-700 leading-relaxed">Some outbound links on this site may be affiliate links. If you click through to a retailer or other third-party site, that site may collect information about you under its own privacy policy, which we do not control. Affiliate relationships do not change the price you pay.</p>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">How we share information</h2>
+<p class="text-stone-700 leading-relaxed">We do not sell personal information you provide to us (such as your email address). As described above, advertising and hosting providers may collect technical and ad-related information directly through their own technologies when you visit the site. We may disclose information if required by law or to protect the site against abuse.</p>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">Your rights</h2>
+<p class="text-stone-700 leading-relaxed">Depending on where you live, you may have rights to access, correct or delete personal information we hold about you (in practice, mainly email correspondence), or to object to certain processing. To make a request, email <a class="text-orange-600 font-bold" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a> and we will respond within a reasonable time.</p>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">Children</h2>
+<p class="text-stone-700 leading-relaxed">This site is intended for adults planning home projects and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">Changes to this policy</h2>
+<p class="text-stone-700 leading-relaxed">We may update this policy as the site changes &mdash; for example, if advertising is enabled or a new third-party service is added. The &ldquo;Last updated&rdquo; date above will change when we do, and the current version will always be posted on this page.</p>
+
+<h2 class="text-xl font-black text-stone-900 mt-8 mb-2">Contact</h2>
+<p class="text-stone-700 leading-relaxed">Questions about this Privacy Policy or your information: <a class="text-orange-600 font-bold" href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+"""
     trust_pages = {
         "about.html": ("About DIYHouseCalcs", f"<h1>About {SITE_NAME}</h1><p class='mt-3 text-stone-700'>{SITE_NAME} builds fast, practical material estimators and printable hardware store checklists for US homeowners tackling concrete slabs, interior painting, gravel driveways, wood fencing, and home backup power projects.</p>"),
         "contact.html": ("Contact Us", f"<h1>Contact {SITE_NAME}</h1><p class='mt-3 text-stone-700'>Questions, formula feedback, or partnership inquiries? Email us at <a class='text-orange-600 font-bold' href='mailto:{CONTACT_EMAIL}'>{CONTACT_EMAIL}</a>.</p>"),
-        "privacy.html": ("Privacy Policy", f"<h1>Privacy Policy</h1><p class='mt-3 text-stone-700'>{SITE_NAME} does not require account registration and runs all calculator math locally in your browser. Third-party vendors, including Google AdSense, may use cookies to serve ads based on prior visits. You may opt out of personalized advertising via Google Ads Settings. Contact: {CONTACT_EMAIL}.</p>"),
+        "privacy.html": ("Privacy Policy", privacy_content),
         "terms.html": ("Terms of Use", f"<h1>Terms of Use</h1><p class='mt-3 text-stone-700'>All calculators and material checklists on {SITE_NAME} are provided free for informational DIY planning. Users are responsible for confirming measurements, local building codes, electrical safety requirements, and retail prices before purchasing materials.</p>"),
         "disclaimer.html": ("Estimator & Affiliate Disclaimer", f"<h1>Disclaimer</h1><p class='mt-3 text-stone-700'>Material quantities and 2026 US retail prices are estimates only. Electrical transfer switches and generator hookups should be installed by a licensed electrician. Some outbound links may be affiliate links that earn a small commission at no extra cost to you.</p>"),
     }
+    trust_descs = {"privacy.html": "How DIYHouseCalcs handles your information, including advertising cookies from third parties such as Google AdSense, opt-out choices and contact details."}
     for fn, (t, content) in trust_pages.items():
-        (DIST / fn).write_text(render_page(t, t, f'<article class="max-w-3xl mx-auto bg-white rounded-2xl border border-stone-200 p-8 prose">{content}</article>', f"/{fn}"), encoding="utf-8")
+        (DIST / fn).write_text(render_page(t, trust_descs.get(fn, t), f'<article class="max-w-3xl mx-auto bg-white rounded-2xl border border-stone-200 p-8 prose">{content}</article>', f"/{fn}"), encoding="utf-8")
 
     # 10. robots.txt, sitemap.xml, rss.xml
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
