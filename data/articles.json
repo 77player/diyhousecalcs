@@ -1,5 +1,48 @@
 [
   {
+    "id": "mulch-calculator-mistakes-2026-12-31",
+    "category": "Gravel & Landscaping",
+    "date": "2026-12-31",
+    "title": "Mulch Calculator Mistakes: Why 3 Inches Settled Requires 20% More Cubic Yards Than You Think",
+    "excerpt": "Stop running out of bulk mulch halfway through your weekend landscaping project. Learn the exact settling math, bag-to-yard conversion factors, and 20% safety margins every US homeowner needs.",
+    "intro": "Standing in the big box store parking lot staring at a towering pallet of shredded hardwood, most DIYers make a critical mathematical error that leaves their landscape beds thin by mid-summer. Standard online mulch calculators spit out the bare minimum volume based on dry, loose dimensions: length times width times desired depth divided by 27. But fresh organic mulch—whether double-shredded hardwood, cedar, or dyed brown forest bark—undergoes natural decomposition and compaction the moment it hits your soil and faces its first heavy rainstorm. Freshly laid mulch settles by 20% to 25% within the first thirty days alone. If your landscape architecture spec requires a consistent, weed-suppressing 3-inch depth across your front beds, calculating a flat geometric volume means you will come up short. To prevent your mulch layer from compacting down to a thin, weed-vulnerable 2 inches, you must factor in settling loss and handling waste right from the start. Let's break down the exact math, 2026 material pricing, and sizing rules to ensure your yard looks professionally installed all season long.",
+    "shopping_checklist": [
+      "Bulk or bagged mulch calculated with a 20% settling and waste factor added to the base cubic yardage",
+      "Heavy-duty 3-mil landscape fabric or cardboard weed barrier for bed prep",
+      "Wheelbarrow with at least a 6-cubic-foot capacity for efficient material transport",
+      "Flat-head transfer shovel and stiff-tine garden rake for smooth, even spreading"
+    ],
+    "sections": [
+      {
+        "heading": "The Exact Settling Math: Why Geometric Volume Fails",
+        "body": "To calculate mulch accurately, you must understand the difference between loose volume and settled volume. The golden rule of landscaping is that organic matter compresses. If you need a finished, weed-suppressing depth of 3 inches after settling, you cannot simply multiply length times width by 3 inches. Let us walk through a real-world example for a typical US suburban bed measuring 20 feet by 15 feet (300 square feet). Using the standard formula (Square Feet × Depth in Inches / 324 = Cubic Yards), 300 × 3 / 324 equals 2.77 cubic yards of loose mulch. However, because fresh mulch fluffs up on the truck and packs down under its own weight and rain, a 2.77-cubic-yard application will compress down to roughly 2.2 inches within a month. To maintain a true 3-inch settled depth, you must divide your target depth by 0.80 (accounting for 20% compaction), which gives you a target loose depth of 3.75 inches. Recalculating with 3.75 inches yields 3.47 cubic yards. Furthermore, add a 10% waste factor for spillage, irregular bed contours, and edging losses, bringing your actual purchase requirement to 3.82 cubic yards. Below is your quick-reference sizing table for a 3-inch settled depth across standard bed sizes, including the necessary 20% compaction and 10% waste buffers:\n\n- 100 sq ft Bed: 1.03 Loose Cubic Yards (or 28 bags of 2 cu ft mulch)\n- 300 sq ft Bed: 3.10 Loose Cubic Yards (or 84 bags of 2 cu ft mulch)\n- 500 sq ft Bed: 5.17 Loose Cubic Yards (or 140 bags of 2 cu ft mulch)\n- 1,000 sq ft Bed: 10.34 Loose Cubic Yards (or 280 bags of 2 cu ft mulch)"
+      },
+      {
+        "heading": "2026 US Material Cost Comparison: Bulk vs. Bagged Mulch",
+        "body": "When budgeting your landscaping project for 2026, the choice between bulk delivery and bagged mulch comes down to total volume and property access. Bagged mulch typically comes in 2-cubic-foot (0.074 cubic yards) or 1.5-cubic-foot plastic bags. In 2026 retail markets across the US, standard shredded hardwood or dyed brown/black mulch bags cost between $3.50 and $5.50 per 2-cubic-foot bag. This means buying bagged mulch costs roughly $47 to $74 per cubic yard, excluding the heavy lifting of loading and tearing open dozens of individual bags. Conversely, bulk mulch delivered by a local yard or landscape supplier is sold by the cubic yard, with prices ranging from $30 to $55 per cubic yard, plus a local delivery fee typically ranging from $50 to $100 depending on your mileage. For any project exceeding 3 cubic yards (roughly 80 bags), bulk delivery is almost always more cost-effective and saves your back from intense manual labor. Pro tip: When ordering bulk, designate a clean drop zone on your driveway using a large tarp to prevent staining concrete and to make shovel access clean and efficient. Always clarify with your supplier whether their loader buckets are heaped or struck, as a heaped yard yields slightly more material."
+      },
+      {
+        "heading": "Common DIY Mistakes That Waste Money and Ruin Flower Beds",
+        "body": "Homeowners often make costly errors when installing mulch that undermine both their material calculations and plant health. The most pervasive mistake is 'volcano mulching'—piling mulch thickly against the trunks of trees and stems of shrubs. This traps moisture against the bark, inviting rot, pests, and fungal diseases, while effectively wasting expensive cubic yards on areas that should remain clear. Maintain a 2-to-3-inch clearance zone around all plant bases and tree trunks. Another costly mistake is failing to measure bed depth accurately across uneven terrain. Sloped beds require more material at the base of the slope to maintain grade, yet DIYers frequently measure only the flat top surfaces, leading to sudden shortages. Additionally, do not rely on old landscape fabric that has degraded into plastic tatters; pull it up or cut clean X-patches before adding your new material layer. Finally, avoid applying fresh mulch directly over a thick layer of un-decomposed mulch from previous years without raking it out first, as a multi-layer crust will prevent water and vital nutrients from reaching plant root systems."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How many 2-cubic-foot bags of mulch are in a single cubic yard?",
+        "a": "There are exactly 27 cubic feet in one cubic yard. Therefore, a standard 2-cubic-foot bag means you need 13.5 bags to equal one true cubic yard. Always round up to the next full bag when purchasing."
+      },
+      {
+        "q": "Should I remove old mulch before putting down new mulch?",
+        "a": "You do not need to remove completely decomposed, soil-like mulch from previous years, as it adds rich organic matter to your beds. However, if you have more than 2 inches of old, un-decomposed material remaining, rake off the top layer or thoroughly break up the crust so water can penetrate to the soil."
+      },
+      {
+        "q": "What is the ideal mulch depth for preventing weeds?",
+        "a": "A settled depth of 3 inches is the gold standard for residential landscape beds. Anything less than 2 inches allows sunlight to reach weed seeds, while depths exceeding 4 inches can suffocate plant roots and restrict essential oxygen exchange in the soil."
+      }
+    ],
+    "zh_summary": "本文专为美国屋主及DIY爱好者打造，详细解析了覆盖物（Mulch）在铺设后因自然沉降与分解会损失20%至25%体积的严谨数学逻辑。文章提供了精确的方量计算公式、2026年散装与袋装材料的美国市场价格对比、不同面积的用量对照表，以及避免火山堆积等常见施工错误的专业建议。"
+  },
+  {
     "id": "exterior-house-painting-siding-texture-primer-spray-loss-2026",
     "category": "Painting & Interior",
     "date": "2026-12-30",
