@@ -1,3 +1,3 @@
-### 新文章：Mulch Calculator Mistakes: Why 3 Inches Settled Requires 20% More Cubic Yards Than You Think
+### 新文章：30-Amp vs 50-Amp Generator Inlet Box & Interlock Kit: Sizing Your Home Backup Panel Safely
 
-本文专为美国屋主及DIY爱好者打造，详细解析了覆盖物（Mulch）在铺设后因自然沉降与分解会损失20%至25%体积的严谨数学逻辑。文章提供了精确的方量计算公式、2026年散装与袋装材料的美国市场价格对比、不同面积的用量对照表，以及避免火山堆积等常见施工错误的专业建议。
+本文为美国房主提供30安培与50安培发电机进线盒及联锁套件的专业选型与安装指南。详细对比了两种规格的功率上限、NEC电线规格要求（如10/4与6/4铜线）、2027年美国建材零售成本，并指出了避免触电和倒送电事故的关键DIY施工规范。

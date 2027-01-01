@@ -1,5 +1,48 @@
 [
   {
+    "id": "generator-inlet-box-interlock-kit-sizing-2027",
+    "category": "Backup Power",
+    "date": "2027-01-01",
+    "title": "30-Amp vs 50-Amp Generator Inlet Box & Interlock Kit: Sizing Your Home Backup Panel Safely",
+    "excerpt": "Calculate the exact amperage, wire gauge, and breaker requirements for your home backup power setup. Compare 30-amp and 50-amp generator inlet boxes, interlock kits, and total material costs before your next hardware store run.",
+    "intro": "Standing in the electrical aisle trying to decide between a 30-amp and a 50-amp generator setup is a classic fork in the road for US homeowners prepping for grid outages. Get the math wrong, and you're either tripping breakers every time your well pump kicks on, or you've wasted money on heavy 6/4 wire and a massive panel kit your portable generator can't even support. In this contractor-grade guide, we will break down the exact electrical loads, wire sizing rules per the National Electrical Code (NEC), and complete material costs for installing a safe, permanent generator inlet box and mechanical interlock kit. Whether you are running essential circuits on a 7,500-watt generator or powering half the house on a 12,000-watt dual-fuel unit, understanding the amperage thresholds ensures your DIY home backup system passes inspection and keeps your family safe.",
+    "shopping_checklist": [
+      "30A or 50A Power Inlet Box (NEMA L14-30P or NEMA SS2-50P weatherproof enclosure): Exactly 1 unit",
+      "Panel-specific Mechanical Interlock Kit with retaining strap and main breaker spacer: Exactly 1 matched to your breaker box brand (Square D, Eaton, Siemens, or GE)",
+      "10/4 (for 30A) or 6/4 (for 50A) stranded copper UF-B or THHN in conduit wiring: Length measured from panel to exterior box plus 3 feet of slack",
+      "Dual-pole breaker matching your main panel amperage (30-amp 240V or 50-amp 240V): Exactly 1 unit"
+    ],
+    "sections": [
+      {
+        "heading": "Amperage Math & Sizing: 30-Amp vs 50-Amp Generator Panels",
+        "body": "The choice between a 30-amp and 50-amp inlet box comes down to total running wattage and your generator's output plugs. A 30-amp system utilizing a NEMA L14-30 configuration delivers a maximum of 7,200 continuous watts at 240 volts (30 amps x 240 volts). This is the sweet spot for conventional 7,500W to 9,000W portable generators. For wiring a 30-amp setup, the NEC mandates 10 AWG stranded copper wire paired with a dual-pole 30-amp breaker in your main panel. Conversely, a 50-amp system utilizing a NEMA SS2-50 (14-50R) configuration delivers up to 12,000 continuous watts at 240 volts (50 amps x 240 volts). This larger tier is required if you run heavy 12kW+ generators, large central air conditioning soft-start units, electric water heaters, or dual refrigerators simultaneously. A 50-amp setup requires heavy-duty 6 AWG stranded copper wire and a dual-pole 50-amp breaker. Below is the exact sizing breakdown:\n\n- 30-Amp System: Max Watts = 7,200W | Wire Gauge = 10 AWG Copper | Breaker = 2-Pole 30A | Typical Generator = 7,500W Portable\n- 50-Amp System: Max Watts = 12,000W+ | Wire Gauge = 6 AWG Copper | Breaker = 2-Pole 50A | Typical Generator = 12,000W+ Dual-Fuel / Inverter\n\nWhen calculating your load, remember that motor-driven appliances like well pumps and refrigerators require up to 3x their running wattage during startup surges. If your combined running loads hover around 6,000 watts, a 30-amp setup leaves very little headroom, making the 50-amp upgrade a safer long-term investment for future-proofing your homestead."
+      },
+      {
+        "heading": "2027 US Material Costs & Installation Breakdown",
+        "body": "Material costs for a complete DIY generator inlet installation vary based on your amperage tier and wire run length. A standard 30-amp kit containing the outdoor NEMA L14-30 inlet box, a 30-amp dual-pole breaker, and a brand-specific interlock kit runs between $90 and $150 in retail hardware stores. If you need 25 feet of 10/4 outdoor-rated armored cable or THHN wire inside rigid PVC conduit, add another $75 to $130. Upgrading to a heavy-duty 50-amp system increases material expenses noticeably: a NEMA SS2-50 inlet box, 50-amp breaker, and interlock kit cost $140 to $220, while 25 feet of heavy 6/4 copper wire pushes material costs up by an additional $180 to $260. Total retail material investment for a professional-grade 30-amp DIY setup averages $200 to $300, while a robust 50-amp setup ranges from $350 to $500. Pro tip: Always verify your exact breaker box brand and model number before purchasing an interlock kit. Universal kits do not exist; an Eaton BR panel requires an exact Eaton BR interlock plate, and forcing a mismatch violates electrical code and creates severe safety hazards."
+      },
+      {
+        "heading": "Critical DIY Mistakes That Fail Inspection & Risk Safety",
+        "body": "Installing a generator inlet and interlock kit is heavily scrutinized by local municipal electrical inspectors because improper wiring can cause catastrophic backfeeding—sending deadly high voltage back onto utility lines and endangering linemen. The most common DIY mistake is failing to install a mechanical interlock kit, relying instead on manual breaker flipping, which can accidentally allow the main utility breaker and the generator breaker to be in the 'ON' position simultaneously. Another frequent error is undersizing the wire. For instance, attempting to run a 50-amp inlet box using 8 AWG or 10 AWG wire to save money will cause dangerous overheating and insulation melting under full load, directly violating NEC Article 334. Additionally, homeowners often mount the outdoor inlet box too close to windows, doors, or dryer vents, violating clearance rules for generator exhaust carbon monoxide poisoning risks. Finally, always ensure your generator's neutral is bonded or floating correctly relative to your home's main panel configuration; consult a licensed electrician if you are unsure about your panel's neutral-ground bond status."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I use a 30-amp generator with a 50-amp inlet box?",
+        "a": "Yes, absolutely. You can plug a 30-amp generator into a 50-amp inlet box using a simple adapter cord (NEMA L14-30P to CS6364 or SS2-50R). The 50-amp panel breaker will safely protect the 6 AWG home wiring, and you simply draw up to 30 amps from the smaller generator."
+      },
+      {
+        "q": "Do I need a licensed electrician to install an interlock kit and inlet box?",
+        "a": "While some jurisdictions allow homeowners to perform their own electrical work with a permit and inspection, working inside a live main breaker panel carries extreme electrocution hazards. Even with the main utility power turned off, the service lugs remain live. Check local US municipal codes, as many areas require a licensed electrician for panel tie-ins."
+      },
+      {
+        "q": "What is the maximum distance I can run my generator from the inlet box?",
+        "a": "For minimal voltage drop, keep the total cord and wire run under 50 feet. If you must run power further than 50 feet, you must step up your wire gauge (e.g., from 10 AWG to 8 AWG for 30-amp, or 6 AWG to 4 AWG for 50-amp) to compensate for resistance and prevent appliance motor damage."
+      }
+    ],
+    "zh_summary": "本文为美国房主提供30安培与50安培发电机进线盒及联锁套件的专业选型与安装指南。详细对比了两种规格的功率上限、NEC电线规格要求（如10/4与6/4铜线）、2027年美国建材零售成本，并指出了避免触电和倒送电事故的关键DIY施工规范。"
+  },
+  {
     "id": "mulch-calculator-mistakes-2026-12-31",
     "category": "Gravel & Landscaping",
     "date": "2026-12-31",
